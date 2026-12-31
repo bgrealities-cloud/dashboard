@@ -4,193 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Dashboard</title>
-<meta name="theme-color" content="#0c0912">
+<meta name="theme-color" content="#f7f2e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Dashboard">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
   :root{
-    --bg:#0c0912; --card:#191129; --card2:#221733; --line:#3b2547;
-    --txt:#f4edf8; --dim:#ab9cb8; --gold:#e9b44c; --rose:#ff2f52; --green:#3ddc97;
-    --r:16px;
+    --bg:#f7f2e6; --card:#fffdf8; --sand:#efe6d3; --sand-line:#e0d3ba;
+    --line:#e6dcc8; --ink:#22302a; --dim:#6d7a70;
+    --green:#2e5c45; --green2:#3d7a5b; --chip:#e4efe2; --chipink:#31543f;
+    --amber:#9a6f24; --amberbg:#f7ecd6; --r:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
   body{
-    font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:calc(78px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust:100%;
   }
+  .serif,h1,h2,.bigdate,.sectgoal,.bankitem{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
   header{
     position:sticky;top:0;z-index:20;
     padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
-    background:linear-gradient(180deg,rgba(12,9,18,.98) 70%,rgba(12,9,18,.84));
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(38,50,74,.6);
+    background:rgba(247,242,230,.96);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
   }
-  header h1{margin:0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#ffd2dc}
-  header p{margin:2px 0 0;font-size:13px;color:var(--dim)}
-  main{padding:16px 16px 8px;max-width:720px;margin:0 auto}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
-  .card h2{margin:0 0 4px;font-size:15px;font-weight:600;letter-spacing:.01em}
-  .card .sub{margin:0 0 12px;font-size:13px;color:var(--dim)}
-  .bigdate{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}
+  header h1{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em;font-weight:600}
+  header p{margin:3px 0 0;font-size:13px;color:var(--dim)}
+  main{padding:16px 16px 10px;max-width:680px;margin:0 auto}
+  main.fade{animation:fadein .16s ease-out}
+  @keyframes fadein{from{opacity:.5}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){main.fade{animation:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(34,48,42,.05)}
+  .card h2{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .card .sub{margin:0 0 12px;font-size:13.5px;color:var(--dim)}
+  .note{background:var(--sand);border:1px solid var(--sand-line);border-radius:14px;padding:12px 14px;
+    font-size:14px;line-height:1.45;color:#4c574e;margin:10px 0 0}
+  .note b{color:var(--ink);font-weight:600}
+  .bigdate{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.15}
   .heb{font-size:13px;color:var(--dim);margin:4px 0 0}
-  label.fld{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:14px 0 6px}
+  label.fld{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:16px 0 6px}
   input[type=text],textarea,select{
-    width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);
-    border-radius:12px;padding:12px 13px;font:inherit;font-size:16px;outline:none;
+    width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;outline:none;
   }
-  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--rose)}
-  textarea{min-height:76px;resize:vertical}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-  .chip{
-    flex:1 1 0;min-width:92px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px;
-    background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);
-    font:inherit;font-size:15px;cursor:pointer;
-  }
-  .chip[aria-pressed=true]{background:rgba(255,47,82,.18);border-color:var(--rose);color:#ffb3c0}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
-  .chip[aria-pressed=true] .dot{background:var(--rose)}
-  .streak{display:flex;align-items:baseline;gap:8px;margin-top:2px}
-  .streak b{font-size:30px;letter-spacing:-.03em;color:var(--gold)}
-  .streak span{color:var(--dim);font-size:13px}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(61,122,91,.12)}
+  textarea{min-height:84px;resize:vertical}
   .row{display:flex;align-items:center;gap:12px}
-  .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
-  .sq{aspect-ratio:1;border-radius:8px;background:var(--card2);border:1px solid var(--line);
-      display:flex;align-items:flex-end;justify-content:center;font-size:9px;color:var(--dim);padding-bottom:2px}
-  .sq.on{background:rgba(233,180,76,.22);border-color:rgba(233,180,76,.55);color:#ffd777}
-  .sq.today{outline:2px solid var(--rose);outline-offset:1px}
-  .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
-  .item:first-of-type{border-top:0}
-  .item .body{flex:1;min-width:0}
-  .item .title{font-size:15px;font-weight:600;margin:0}
-  .item .title.done{text-decoration:line-through;color:var(--dim);font-weight:500}
-  .item .meta{font-size:13px;color:var(--dim);margin:3px 0 0;word-break:break-word}
-  .item textarea.step{margin-top:8px;font-size:15px;padding:10px 12px;min-height:46px;resize:none;overflow:hidden;line-height:1.35}
-  .btn{
-    min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
-    background:var(--card2);color:var(--txt);font:inherit;font-size:15px;cursor:pointer;
-  }
-  .btn.gold{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
-  .btn.small{min-height:36px;padding:0 10px;font-size:13px}
+  .btn{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+  .btn.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  .btn.primary:active{background:#274d3a}
+  .btn.small{min-height:38px;padding:0 14px;font-size:14px}
   .btn.ghost{background:transparent}
   .x{background:transparent;border:0;color:var(--dim);font-size:20px;line-height:1;padding:8px;cursor:pointer}
-  .check{
-    width:26px;height:26px;min-width:26px;border-radius:8px;border:1.5px solid var(--line);
-    background:var(--card2);cursor:pointer;display:flex;align-items:center;justify-content:center;
-    color:transparent;font-size:15px;margin-top:2px;
+  .tick{
+    width:34px;height:34px;min-width:34px;border-radius:999px;border:1.6px solid var(--line);
+    background:#fff;color:transparent;font-size:16px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;margin-top:1px;flex:0 0 auto;
   }
-  .check[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#04231a}
-  a.link{color:var(--txt);text-decoration:none;display:block}
+  .tick[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+  .step:first-of-type{border-top:0;padding-top:4px}
+  .stepbody{flex:1;min-width:0}
+  .stext{margin:0;font-size:15.5px;line-height:1.35}
+  .stext.struck{color:var(--dim);text-decoration:line-through}
+  .smeta{margin:5px 0 0;font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cad{display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;
+    background:var(--chip);color:var(--chipink);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .cad.one{background:var(--amberbg);color:var(--amber)}
+  .ctrls{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+  .pill{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--green);background:#fff;
+    color:var(--green);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+  .pill:active{background:var(--chip)}
+  .pill.minus{border-color:var(--line);color:var(--dim);min-width:34px;padding:0 8px;font-weight:400}
+  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+  .tag{display:inline-flex;align-items:center;height:23px;padding:0 10px;border-radius:999px;
+    background:var(--chip);color:var(--chipink);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .tag.idea{background:var(--sand);color:#6b6250}
+  .tag.doing{background:var(--chip);color:var(--chipink)}
+  .tag.waiting{background:var(--amberbg);color:var(--amber)}
+  .tag.done{background:#dcebe0;color:#2c5a41}
+  .statusrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+  .statusrow .chip{flex:0 0 auto;min-height:34px;padding:0 14px;font-size:13.5px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--dim);cursor:pointer;font:inherit}
+  .statusrow .chip[aria-pressed=true][data-v=doing]{background:var(--green);border-color:var(--green);color:#fff}
+  .statusrow .chip[aria-pressed=true][data-v=waiting]{background:var(--amber);border-color:var(--amber);color:#fff}
+  .statusrow .chip[aria-pressed=true][data-v=done]{background:#3d7a5b;border-color:#3d7a5b;color:#fff}
+  .statusrow .chip[aria-pressed=true][data-v=idea]{background:#6b6250;border-color:#6b6250;color:#fff}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:0}
+  .item.col{flex-direction:column;align-items:stretch;gap:0}
+  .item .head{display:flex;align-items:flex-start;gap:10px}
+  .item .head .title{flex:1}
+  .item .body{flex:1;min-width:0}
+  .item .title{margin:0;font-size:15.5px;font-weight:600}
+  .item .title.done{color:var(--dim);text-decoration:line-through;font-weight:500}
+  .item .meta{margin:4px 0 0;font-size:13px;color:var(--dim);word-break:break-word}
+  .item textarea.step{min-height:44px;margin-top:8px;padding:10px 12px;font-size:15px;resize:none;overflow:hidden}
+  .empty{color:var(--dim);font-size:14px;padding:4px 0 2px;margin:0}
+  .secnum{font-size:11px;letter-spacing:.14em;color:var(--green2);margin:0 0 6px;text-transform:uppercase;font-weight:700}
+  .sectgoal{margin:0;font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
+  .focusline{font-size:13.5px;color:var(--amber);margin:8px 0 0}
+  .bar{height:7px;border-radius:999px;background:var(--sand);overflow:hidden;margin:10px 0 0}
+  .bar i{display:block;height:100%;background:var(--green2);border-radius:999px}
+  .seg{display:flex;gap:6px;background:var(--sand);border-radius:999px;padding:4px;margin:0 0 14px}
+  .seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:#5c6a60;
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .seg button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 2px rgba(34,48,42,.08)}
+  a.link{color:var(--ink);text-decoration:none;display:block}
   a.link .t{font-size:15px;font-weight:600}
-  a.link .u{font-size:12px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .empty{color:var(--dim);font-size:14px;padding:6px 0 2px}
-  .tip{background:rgba(255,47,82,.08);border:1px solid rgba(255,47,82,.3)}
-  .tip p{margin:0;font-size:14px;color:#ffc9d2}
-  .tip .btn{margin-top:12px}
+  a.link .u{font-size:12px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .setupcard{background:#fffdf8;border:1.5px solid var(--green2);border-radius:var(--r);padding:18px;margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(46,92,69,.08)}
+  .setupcard h2{margin:0 0 6px;font-size:20px}
+  .setupwarn{background:var(--amberbg);border:1px solid #e5cf9f;border-radius:14px;padding:11px 13px;
+    margin:12px 0 0;font-size:13.5px;color:#7a5a1c}
+  #seedInput{min-height:88px;font-size:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
   nav{
     position:fixed;left:0;right:0;bottom:0;z-index:30;
     display:flex;justify-content:space-around;align-items:stretch;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    background:rgba(16,10,24,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(250,246,236,.97);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   }
   nav button{
-    flex:1;background:none;border:0;color:var(--dim);font:inherit;font-size:11px;
-    display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px;
+    flex:1;position:relative;background:none;border:0;color:#8b948c;font:inherit;font-size:10px;letter-spacing:.01em;
+    display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px;cursor:pointer;border-radius:12px;
   }
-  nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  nav button[aria-current=page]{color:var(--rose)}
+  nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  nav button[aria-current=page]{color:var(--green);font-weight:600}
+  nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:18px;height:3px;border-radius:0 0 3px 3px;background:var(--green)}
   .flash{
-    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));
-    background:#2a1730;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;
-    opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;border:1px solid var(--line);
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));
+    background:var(--ink);color:#fdfaf2;font-size:13px;padding:9px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;
   }
   .flash.on{opacity:1}
-  dialog{
-    border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:18px;
-    padding:18px;width:min(92vw,560px);max-height:80vh;
-  }
-  dialog::backdrop{background:rgba(0,0,0,.6)}
+  dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;
+    padding:18px;width:min(92vw,560px);max-height:80vh}
+  dialog::backdrop{background:rgba(34,48,42,.45)}
   dialog textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
-  .hint{font-size:12px;color:var(--dim);margin:8px 0 0}
-  #seedInput{min-height:84px;font-size:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
-  .setupwarn{background:rgba(255,150,90,.12);border:1px solid rgba(255,150,90,.45);border-radius:12px;
-    padding:10px 12px;margin:12px 0 0;font-size:13px;color:#ffc9a8}
-  .setupcard{position:relative;background:var(--card);border:1px solid var(--rose);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(255,47,82,.12),0 14px 40px -26px rgba(255,47,82,.9)}
-  .setupcard h2{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ffd2dc}
-  .score{position:relative;padding-top:20px}
-  .score::before,.score::after{content:"";position:absolute;top:9px;width:13px;height:13px;border:2px solid var(--rose);opacity:.85}
-  .score::before{left:9px;border-right:0;border-bottom:0;border-top-left-radius:5px}
-  .score::after{right:9px;border-left:0;border-bottom:0;border-top-right-radius:5px}
-  .scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-  .tile{padding:2px 4px}
-  .tile + .tile{border-left:1px solid var(--line)}
-  .tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--gold);line-height:1.1}
-  .tile span{display:block;margin-top:5px;font-size:10px;line-height:1.25;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
-
-  /* polish */
-  body{background:radial-gradient(1100px 480px at 50% -8%,#2c1235 0%,#0c0912 62%) no-repeat,var(--bg)}
-  .card,.setupcard{background:linear-gradient(180deg,#1c142c 0%,#171026 100%);
-    box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 16px 34px -28px #000}
-  header{display:flex;align-items:center;gap:11px}
-  header .titles{flex:1;min-width:0}
-  .mark{width:26px;height:26px;border-radius:9px;flex:0 0 auto;
-    background:linear-gradient(135deg,var(--rose),var(--gold));
-    box-shadow:0 6px 16px -8px rgba(255,47,82,.95)}
-  .sec{display:flex;align-items:center;gap:10px;margin:0 0 10px}
-  .sec h2{margin:0}
-  .sec .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
-  .tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
-    font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);
-    color:var(--dim);background:rgba(255,255,255,.02)}
-  .tag.doing{border-color:rgba(255,47,82,.5);color:#ffa3b2;background:rgba(255,47,82,.12)}
-  .tag.waiting{border-color:rgba(233,180,76,.45);color:#f0c574;background:rgba(233,180,76,.1)}
-  .tag.done{border-color:rgba(61,220,151,.4);color:#7ff0bf;background:rgba(61,220,151,.1)}
-  .statusrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
-  .statusrow .chip{flex:0 0 auto;min-width:0;min-height:34px;padding:0 13px;font-size:13px;border-radius:999px}
-  .statusrow .chip .dot{display:none}
-  .statusrow .chip[aria-pressed=true][data-v=doing]{background:rgba(255,47,82,.18);border-color:var(--rose);color:#ffb3c0}
-  .statusrow .chip[aria-pressed=true][data-v=waiting]{background:rgba(233,180,76,.16);border-color:var(--gold);color:#f6d08a}
-  .statusrow .chip[aria-pressed=true][data-v=done]{background:rgba(61,220,151,.16);border-color:var(--green);color:#8df3c6}
-  .statusrow .chip[aria-pressed=true][data-v=idea]{background:rgba(255,255,255,.07);border-color:#6d5a7d;color:#e6dcee}
-  .item{flex-direction:column;align-items:stretch;gap:0}
-  .item .head{display:flex;align-items:flex-start;gap:10px}
-  .item .head .title{flex:1}
-  nav button{position:relative;padding-top:9px;font-size:10px;letter-spacing:.01em}
-  nav button svg{width:21px;height:21px}
-  nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
-    width:24px;height:3px;border-radius:0 0 3px 3px;background:var(--rose);box-shadow:0 0 12px rgba(255,47,82,.8)}
-  .btn.gold{background:linear-gradient(180deg,#ff3f60,#e51e40);border-color:#ff3f60;
-    box-shadow:0 8px 20px -12px rgba(255,47,82,.95)}
-  .btn.gold:active{background:linear-gradient(180deg,#e51e40,#c9182f)}
-  main.fade{animation:fadein .16s ease-out}
-  @keyframes fadein{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){main.fade{animation:none}}
+  .hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
 </style>
 </head>
 <body>
 <header>
-  <div class="mark" aria-hidden="true"></div>
-  <div class="titles">
-    <h1 id="htitle">Today</h1>
-    <p id="hsub"></p>
-  </div>
+  <h1 id="htitle">Today</h1>
+  <p id="hsub"></p>
 </header>
 <main id="main"></main>
 <nav id="nav" aria-label="Sections"></nav>
 <div class="flash" id="flash" role="status" aria-live="polite"></div>
 
 <dialog id="dataDlg">
-  <h2 style="margin:0 0 6px;font-size:17px">Your data</h2>
+  <h2 style="margin:0 0 6px;font-size:19px">Your data</h2>
   <p class="hint" style="margin:0 0 12px">Everything lives on this phone only. Copy this to keep a backup somewhere safe, or paste a backup in and tap Restore.</p>
   <textarea id="dataText" spellcheck="false"></textarea>
   <div class="row" style="margin-top:12px;gap:8px">
-    <button class="btn gold" id="copyBtn" type="button">Copy</button>
+    <button class="btn primary" id="copyBtn" type="button">Copy</button>
     <button class="btn" id="restoreBtn" type="button">Restore</button>
     <button class="btn ghost" id="closeDlg" type="button">Close</button>
   </div>
@@ -203,10 +179,12 @@
   var broken = false;
   var S = null;
   var tab = "today";
+  var workTab = "projects";
 
   function fresh(){
     return {
-      v:1, days:{}, sugya:"", questions:[], goals:[], projects:[], biz:[], leads:[], files:[],
+      v:1, days:{}, sugya:"", questions:[], goals:[], sections:[], goalbank:[],
+      projects:[], biz:[], leads:[], files:[], message:"",
       tipHidden:false, setupDone:false
     };
   }
@@ -293,18 +271,18 @@
 
   function setupCardHTML(){
     var h = '<div class="setupcard" id="setupCard">';
-    h += '<h2>Set up this phone</h2>';
+    h += '<h2 class="serif">Set up this phone</h2>';
     h += '<p class="sub">Paste your setup link here, then tap Load it. Everything stays on this phone.</p>';
     h += '<textarea id="seedInput" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Paste your setup link here">' + esc(setupText) + '</textarea>';
     if(setupWarn){
       h += '<div class="setupwarn">This phone already has something saved. Loading the setup replaces it.</div>';
-      h += '<div class="row" style="margin-top:10px;gap:8px">';
-      h += '<button class="btn gold" data-act="seedreplace" type="button">Yes, replace it</button>';
+      h += '<div class="row" style="margin-top:12px;gap:8px">';
+      h += '<button class="btn primary" data-act="seedreplace" type="button">Yes, replace it</button>';
       h += '<button class="btn ghost" data-act="seedcancel" type="button">Cancel</button>';
       h += '</div>';
     } else {
-      h += '<div class="row" style="margin-top:10px;gap:8px">';
-      h += '<button class="btn gold" data-act="seedgo" type="button">Load it</button>';
+      h += '<div class="row" style="margin-top:12px;gap:8px">';
+      h += '<button class="btn primary" data-act="seedgo" type="button">Load it</button>';
       h += '<button class="btn ghost" data-act="seednotnow" type="button">Not now</button>';
       h += '</div>';
     }
@@ -327,11 +305,11 @@
   }
 
   var saveT = null;
-  function save(){
+  function save(silent){
     if(broken){ flash("Storage is blocked in this browser"); return; }
     clearTimeout(saveT);
     saveT = setTimeout(function(){
-      try{ localStorage.setItem(KEY, JSON.stringify(S)); flash("Saved"); }
+      try{ localStorage.setItem(KEY, JSON.stringify(S)); if(!silent) flash("Saved"); }
       catch(e){ flash("Could not save"); }
     }, 200);
   }
@@ -342,43 +320,24 @@
     el.textContent = msg;
     el.classList.add("on");
     clearTimeout(flashT);
-    flashT = setTimeout(function(){ el.classList.remove("on"); }, 1100);
+    flashT = setTimeout(function(){ el.classList.remove("on"); }, 1400);
   }
 
   function dkey(d){
     d = d || new Date();
     return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
   }
-  function shift(k, n){
+  function shortDate(k){
+    if(!k) return "";
     var p = k.split("-");
-    var d = new Date(+p[0], +p[1]-1, +p[2]);
-    d.setDate(d.getDate() + n);
-    return dkey(d);
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1];
+    return (+p[2]) + " " + m;
   }
-  function getDay(k){
-    var d = S.days[k] || {};
-    return { am:!!d.am, pm:!!d.pm, night:!!d.night, note:d.note || "", focus:d.focus || "" };
-  }
-  function setDay(k, patch){
-    var cur = getDay(k);
-    S.days[k] = Object.assign(cur, patch);
-    save();
-  }
-  function learned(k){
-    var d = getDay(k);
-    return d.am || d.pm || d.night || d.note.trim().length > 0;
-  }
-  function streak(){
-    var k = dkey();
-    if(!learned(k)) k = shift(k, -1);
-    var n = 0;
-    while(learned(k) && n < 3650){ n++; k = shift(k, -1); }
-    return n;
-  }
-  function monthCount(){
-    var k = dkey(), pre = k.slice(0,7), n = 0;
-    for(var key in S.days){ if(key.indexOf(pre) === 0 && learned(key)) n++; }
-    return n;
+  function weekKey(d){
+    d = d || new Date();
+    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+    return dkey(t);
   }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -386,149 +345,223 @@
     });
   }
   function hebDate(){
-    try{
-      return new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
-    }catch(e){ return ""; }
+    try{ return new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }
+    catch(e){ return ""; }
   }
   function longDate(){
-    try{
-      return new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
-    }catch(e){ return dkey(); }
+    try{ return new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date()); }
+    catch(e){ return dkey(); }
+  }
+
+  /* ---------- steps ---------- */
+
+  var TYPES = {daily:"Daily", when:"When it happens", weekly:"Weekly", oneoff:"One-off"};
+
+  function stepDone(st, k, w){
+    if(st.type === "daily") return !!(st.ticks && st.ticks[k]);
+    if(st.type === "weekly") return !!(st.weeks && st.weeks[w]);
+    if(st.type === "oneoff") return !!st.done;
+    return false;
+  }
+  function stepStats(st){
+    var n = 0, last = "", k;
+    if(st.type === "daily"){ var t = st.ticks || {}; for(k in t){ n++; if(k > last) last = k; } }
+    else if(st.type === "weekly"){ var ws = st.weeks || {}; for(k in ws){ n++; if(k > last) last = k; } }
+    else if(st.type === "when"){ n = st.count || 0; last = st.last || ""; }
+    else { n = st.done ? 1 : 0; }
+    return {n:n, last:last};
+  }
+  function findStep(id){
+    var found = null;
+    (S.sections || []).forEach(function(sec){
+      (sec.steps || []).forEach(function(x){ if(x.id === id) found = x; });
+    });
+    return found;
+  }
+  function tapStep(id, dir){
+    var st = findStep(id);
+    if(!st) return;
+    var k = dkey(), w = weekKey();
+    if(st.type === "daily"){
+      st.ticks = st.ticks || {};
+      if(st.ticks[k]) delete st.ticks[k]; else st.ticks[k] = 1;
+    } else if(st.type === "when"){
+      st.count = Math.max(0, (st.count || 0) + (dir === -1 ? -1 : 1));
+      if(dir !== -1) st.last = k;
+    } else if(st.type === "weekly"){
+      st.weeks = st.weeks || {};
+      if(st.weeks[w]) delete st.weeks[w]; else st.weeks[w] = 1;
+    } else {
+      st.done = !st.done;
+    }
+    save(true);
+  }
+  function allSteps(type){
+    var out = [];
+    (S.sections || []).forEach(function(sec){
+      (sec.steps || []).forEach(function(st){ if(!type || st.type === type) out.push(st); });
+    });
+    return out;
+  }
+
+  function stepHTML(st, k, w){
+    var on = stepDone(st, k, w), stats = stepStats(st);
+    var meta = stats.n ? ("Done ×" + stats.n + (stats.last ? " · last " + shortDate(stats.last) : "")) : "Nothing yet";
+    if(st.type === "oneoff") meta = st.done ? "Done" : "Nothing yet";
+    var h = '<div class="step">';
+    h += '<div class="stepbody"><p class="stext' + (st.type === "oneoff" && st.done ? " struck" : "") + '">' + esc(st.text) + '</p>';
+    h += '<p class="smeta"><span class="cad' + (st.type === "oneoff" ? " one" : "") + '">' + TYPES[st.type] + '</span><span>' + meta + '</span></p></div>';
+    if(st.type === "when"){
+      h += '<div class="ctrls">';
+      h += '<button class="pill minus" data-act="stepminus" data-id="' + st.id + '" aria-label="One fewer">−</button>';
+      h += '<button class="pill" data-act="step" data-id="' + st.id + '">Log</button>';
+      h += '</div>';
+    } else {
+      h += '<button class="tick" data-act="step" data-id="' + st.id + '" aria-pressed="' + on + '" aria-label="Done">✓</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function groupCard(title, sub, list, k, w){
+    if(!list.length) return "";
+    var h = '<div class="card"><h2 class="serif">' + title + '</h2>';
+    if(sub) h += '<p class="sub">' + sub + '</p>';
+    list.forEach(function(st){ h += stepHTML(st, k, w); });
+    h += '</div>';
+    return h;
   }
 
   /* ---------- views ---------- */
 
   function viewToday(){
-    var k = dkey(), d = getDay(k), st = streak();
-    var h = "";
+    var k = dkey(), w = weekKey(), h = "";
+    var d = S.days[k] || {};
     h += '<div class="card"><p class="bigdate">' + esc(longDate()) + '</p>';
     if(hebDate()) h += '<p class="heb">' + esc(hebDate()) + '</p>';
     h += '<label class="fld" for="focus">Today\'s one thing</label>';
-    h += '<input id="focus" type="text" data-act="focus" placeholder="The one thing that would make today count" value="' + esc(d.focus) + '">';
+    h += '<input id="focus" type="text" data-act="focus" placeholder="The one thing that would make today count" value="' + esc(d.focus || "") + '">';
     h += '</div>';
 
-    h += '<div class="card score"><div class="scoregrid">';
-    h += '<div class="tile"><b>' + st + '</b><span>Day streak</span></div>';
-    h += '<div class="tile"><b>' + monthCount() + '</b><span>This month</span></div>';
-    h += '<div class="tile"><b>' + S.goals.length + '</b><span>Areas</span></div>';
-    h += '</div>';
-    h += '<p class="sub" style="margin:14px 0 0;text-align:center">A missed day breaks nothing. Shrink the next one instead.</p></div>';
-    h += '<div class="card"><h2>Seder</h2><p class="sub">Tap what you actually did.</p>';
-    h += '<div class="chips">';
-    h += '<button class="chip" data-act="toggle" data-k="am" aria-pressed="' + d.am + '"><span class="dot"></span>Morning</button>';
-    h += '<button class="chip" data-act="toggle" data-k="pm" aria-pressed="' + d.pm + '"><span class="dot"></span>Afternoon</button>';
-    h += '<button class="chip" data-act="toggle" data-k="night" aria-pressed="' + d.night + '"><span class="dot"></span>Night</button>';
-    h += '</div>';
-    h += '<label class="fld" for="note">What I learned, one line</label>';
-    h += '<textarea id="note" data-act="note" placeholder="One line is enough">' + esc(d.note) + '</textarea>';
-    h += '</div>';
-
-
-    if(!S.tipHidden){
-      h += '<div class="card tip"><p><b>Put this on your Home Screen.</b> In Safari tap the share button, then Add to Home Screen. It opens like an app, and your data stays on this phone.</p>';
-      h += '<button class="btn small ghost" data-act="hidetip" type="button">Got it</button></div>';
+    var daily = allSteps("daily"), when = allSteps("when"), weekly = allSteps("weekly");
+    if(!daily.length && !when.length && !weekly.length){
+      h += '<div class="card"><p class="empty">Your steps appear here once the goals are loaded.</p></div>';
     }
-    return h;
-  }
-
-  function viewLearning(){
-    var k = dkey(), h = "";
-    h += '<div class="card"><h2>What I am learning</h2><p class="sub">Your current sugya.</p>';
-    h += '<input type="text" data-act="sugya" value="' + esc(S.sugya) + '" placeholder="Masechta and sugya">';
-    h += '</div>';
-
-    h += '<div class="card"><div class="row" style="justify-content:space-between">';
-    h += '<div class="streak"><b>' + streak() + '</b><span>day streak</span></div>';
-    h += '<div style="text-align:right"><div style="font-size:22px;font-weight:700">' + monthCount() + '</div><div style="font-size:12px;color:var(--dim)">this month</div></div>';
-    h += '</div>';
-    h += '<label class="fld">Last 14 days</label><div class="grid7">';
-    for(var i = 13; i >= 0; i--){
-      var dk = shift(k, -i), on = learned(dk);
-      h += '<div class="sq' + (on ? " on" : "") + (dk === k ? " today" : "") + '" title="' + dk + '">' + (+dk.slice(8)) + '</div>';
-    }
-    h += '</div></div>';
-
-    h += '<div class="card"><h2>Questions in the notebook</h2><p class="sub">Jot the good ones here, then ask them.</p>';
-    if(!S.questions.length){
-      h += '<p class="empty">Nothing yet. The next one you get stuck on goes here.</p>';
-    } else {
-      S.questions.forEach(function(q){
-        h += '<div class="item">';
-        h += '<button class="check" data-act="qdone" data-id="' + q.id + '" aria-pressed="' + (!!q.done) + '" aria-label="Answered">✓</button>';
-        h += '<div class="body"><p class="title' + (q.done ? " done" : "") + '">' + esc(q.text) + '</p></div>';
-        h += '<button class="x" data-act="qdel" data-id="' + q.id + '" aria-label="Delete">×</button>';
-        h += '</div>';
-      });
-    }
-    h += '<div class="row" style="margin-top:12px;gap:8px"><input id="qnew" type="text" placeholder="New question" data-act="qinput">';
-    h += '<button class="btn gold" data-act="qadd" type="button">Add</button></div>';
-    h += '</div>';
+    h += groupCard("Daily", "Tick once a day. Nothing breaks if you miss one.", daily, k, w);
+    h += groupCard("When it happens", "Log it each time. Missing a day is fine.", when, k, w);
+    h += groupCard("Weekly", "Judge it once a week.", weekly, k, w);
     return h;
   }
 
   function viewGoals(){
-    var h = '<div class="card"><h2>The areas</h2><p class="sub">One next step each. Small enough to do today.</p>';
-    if(!S.goals.length){
-      h += '<p class="empty">No areas yet. Add one below.</p>';
+    var k = dkey(), w = weekKey(), h = "";
+    if(!S.sections || !S.sections.length){
+      h += '<div class="card"><h2 class="serif">Goals</h2><p class="empty">Nothing loaded yet.</p></div>';
+      return h;
     }
-    S.goals.forEach(function(g){
-      h += '<div class="item">';
-      h += '<button class="check" data-act="gdone" data-id="' + g.id + '" aria-pressed="' + (!!g.done) + '" aria-label="Done">✓</button>';
-      h += '<div class="body"><p class="title' + (g.done ? " done" : "") + '">' + esc(g.area) + '</p>';
-      h += '<textarea class="step" rows="1" data-act="gstep" data-id="' + g.id + '" placeholder="Next step">' + esc(g.step) + '</textarea>';
-      h += '</div>';
-      h += '<button class="x" data-act="gdel" data-id="' + g.id + '" aria-label="Delete">×</button>';
+    S.sections.forEach(function(sec, i){
+      h += '<div class="card">';
+      h += '<p class="secnum">' + (i + 1) + ' · ' + esc(sec.title) + '</p>';
+      h += '<h2 class="sectgoal">' + esc(sec.goal) + '</h2>';
+      if(sec.focus) h += '<p class="focusline">' + esc(sec.focus) + '</p>';
+      h += '<div style="margin-top:8px">';
+      (sec.steps || []).forEach(function(st){ h += stepHTML(st, k, w); });
+      h += '</div></div>';
+    });
+    return h;
+  }
+
+  function viewBank(){
+    var h = '<div class="card"><h2 class="serif">Goal bank</h2>';
+    h += '<p class="sub">Future goals, parked. They count towards nothing until you start one.</p>';
+    h += '<div class="note">Nothing here needs a tick. When you want to start one, say so and it moves into your goals.</div>';
+    if(!S.goalbank || !S.goalbank.length) h += '<p class="empty" style="margin-top:14px">Nothing parked.</p>';
+    (S.goalbank || []).forEach(function(g){
+      h += '<div class="item" style="align-items:center">';
+      h += '<div class="body"><p class="bankitem" style="margin:0;font-size:17px">' + esc(g.text) + '</p></div>';
+      h += '<button class="x" data-act="gbdel" data-id="' + g.id + '" aria-label="Delete">×</button>';
       h += '</div>';
     });
-    h += '<div class="row" style="margin-top:14px;gap:8px"><input id="gnew" type="text" placeholder="Another area" data-act="ginput">';
-    h += '<button class="btn gold" data-act="gadd" type="button">Add</button></div>';
+    h += '<label class="fld" for="gbnew">Park something</label>';
+    h += '<div class="row" style="gap:8px"><input id="gbnew" type="text" placeholder="A goal for later" data-act="gbinput">';
+    h += '<button class="btn primary small" data-act="gbadd" type="button">Add</button></div>';
     h += '</div>';
     return h;
   }
 
-  function viewBiz(){
-    var h = '';
-    if(!S.biz.length){
-      h += '<div class="card"><h2>Ideas you are testing</h2><p class="sub">One card per idea, with the next tiny step on it.</p>';
-      h += '<p class="empty">No ideas yet. Add the ones you are weighing up.</p></div>';
+  function viewProgress(){
+    var h = "";
+    h += '<div class="card"><h2 class="serif">Where things stand</h2>';
+    h += '<p class="sub">Steps done, nothing else. No streaks to keep alive.</p>';
+    if(!S.sections || !S.sections.length){
+      h += '<p class="empty">Nothing loaded yet.</p>';
     }
-    S.biz.forEach(function(b){
-      h += '<div class="card">';
-      h += '<div class="row" style="justify-content:space-between;align-items:flex-start">';
-      h += '<h2 style="margin:0;flex:1;font-size:16px">' + esc(b.name) + '</h2>';
-      h += '<button class="x" data-act="bdel" data-id="' + b.id + '" aria-label="Delete">×</button></div>';
-      h += '<div style="margin-top:10px"><select data-act="bstatus" data-id="' + b.id + '" aria-label="Status">' +
-           ["idea","testing","live","parked"].map(function(s){
-             return '<option value="' + s + '"' + (b.status === s ? " selected" : "") + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>';
-           }).join("") + '</select></div>';
-      if(b.note) h += '<p class="meta">' + esc(b.note) + '</p>';
-      h += '<label class="fld">Next action</label>';
-      h += '<input type="text" data-act="bnext" data-id="' + b.id + '" placeholder="The next tiny step" value="' + esc(b.next) + '">';
+    (S.sections || []).forEach(function(sec){
+      var ones = (sec.steps || []).filter(function(st){ return st.type === "oneoff"; });
+      if(!ones.length) return;
+      var done = ones.filter(function(st){ return st.done; }).length;
+      var pct = Math.round(done / ones.length * 100);
+      h += '<div class="item col" style="padding:14px 0">';
+      h += '<p class="title" style="font-family:inherit;font-size:15px">' + esc(sec.title) + '</p>';
+      h += '<p class="meta">' + done + ' of ' + ones.length + ' milestones done</p>';
+      h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
       h += '</div>';
     });
-    h += '<div class="card"><label class="fld" for="bnew" style="margin-top:0">Add an idea</label>';
-    h += '<div class="row" style="gap:8px"><input id="bnew" type="text" placeholder="Idea" data-act="binput">';
-    h += '<button class="btn gold" data-act="badd" type="button">Add</button></div></div>';
+    h += '</div>';
 
-    h += '<div class="card"><div class="sec"><h2>People</h2><div class="rule"></div></div>';
-    h += '<p class="sub">Anyone you are talking to about the business, and where each one stands.</p>';
-    if(!S.leads.length) h += '<p class="empty">Nobody yet. The first person you speak to goes here.</p>';
-    S.leads.forEach(function(l){
-      h += '<div class="item">';
-      h += '<div class="head"><p class="title">' + esc(l.name) + '</p>';
-      h += '<button class="x" data-act="ldel" data-id="' + l.id + '" aria-label="Delete">×</button></div>';
-      h += '<div style="margin-top:8px"><select data-act="lstage" data-id="' + l.id + '" aria-label="Stage">' +
-           LSTAGES.map(function(st){
-             return '<option value="' + st + '"' + (l.stage === st ? " selected" : "") + '>' + STAGE_LABEL[st] + '</option>';
-           }).join("") + '</select></div>';
-      h += '<textarea class="step" rows="1" data-act="lnote" data-id="' + l.id + '" placeholder="What was said, what happens next">' + esc(l.note) + '</textarea>';
+    h += '<div class="card"><h2 class="serif">Notebook</h2><p class="sub">The sugya and the questions worth asking.</p>';
+    h += '<label class="fld" for="sugya">What I am learning now</label>';
+    h += '<input id="sugya" type="text" data-act="sugya" value="' + esc(S.sugya) + '" placeholder="Masechta and sugya">';
+    h += '<label class="fld">Questions</label>';
+    if(!S.questions.length) h += '<p class="empty">Nothing yet.</p>';
+    S.questions.forEach(function(q){
+      h += '<div class="item" style="align-items:center">';
+      h += '<button class="tick" data-act="qdone" data-id="' + q.id + '" aria-pressed="' + (!!q.done) + '" aria-label="Answered">✓</button>';
+      h += '<div class="body"><p class="title' + (q.done ? " done" : "") + '">' + esc(q.text) + '</p></div>';
+      h += '<button class="x" data-act="qdel" data-id="' + q.id + '" aria-label="Delete">×</button>';
       h += '</div>';
     });
-    h += '<label class="fld" for="lnew">Add someone</label>';
-    h += '<input id="lnew" type="text" placeholder="Name" data-act="linput">';
-    h += '<button class="btn gold" data-act="ladd" type="button" style="margin-top:10px;width:100%">Add person</button>';
+    h += '<div class="row" style="margin-top:12px;gap:8px"><input id="qnew" type="text" placeholder="New question" data-act="qinput">';
+    h += '<button class="btn primary small" data-act="qadd" type="button">Add</button></div></div>';
+
+    h += '<div class="card"><h2 class="serif">Links</h2><p class="sub">One tap away.</p>';
+    if(!S.files.length) h += '<p class="empty">No links yet.</p>';
+    S.files.forEach(function(f){
+      h += '<div class="item" style="align-items:center">';
+      h += '<div class="body"><a class="link" href="' + esc(f.url) + '" target="_blank" rel="noopener">';
+      h += '<div class="t">' + esc(f.title) + '</div><div class="u">' + esc(f.url.replace(/^https?:\/\//,"")) + '</div></a></div>';
+      h += '<button class="x" data-act="fdel" data-id="' + f.id + '" aria-label="Delete">×</button>';
+      h += '</div>';
+    });
+    h += '<label class="fld" for="ftitle">Add a link</label>';
+    h += '<input id="ftitle" type="text" placeholder="Name" data-act="finput">';
+    h += '<input id="furl" type="text" placeholder="https://" inputmode="url" style="margin-top:8px" data-act="finput">';
+    h += '<button class="btn primary" data-act="fadd" type="button" style="margin-top:10px;width:100%">Add link</button>';
+    h += '<button class="btn ghost" data-act="setupopen" type="button" style="margin-top:8px;width:100%">Paste a setup link</button>';
+    h += '<button class="btn ghost" data-act="data" type="button" style="margin-top:8px;width:100%">Backup or restore</button>';
     h += '</div>';
     return h;
+  }
+
+  function viewMessage(){
+    var h = '<div class="card"><h2 class="serif">Message</h2>';
+    h += '<p class="sub">A note for Instinct. Write it here, copy it, send it however you like.</p>';
+    h += '<div class="note">This stays on this phone. Copying puts it on your clipboard so you can send it in iMessage.</div>';
+    h += '<label class="fld" for="msg">Your note</label>';
+    h += '<textarea id="msg" data-act="msg" placeholder="What I want to say" style="min-height:180px">' + esc(S.message || "") + '</textarea>';
+    h += '<div class="row" style="margin-top:12px;gap:8px">';
+    h += '<button class="btn primary" data-act="msgcopy" type="button">Copy</button>';
+    h += '<button class="btn ghost" data-act="msgclear" type="button">Clear</button>';
+    h += '</div></div>';
+    return h;
+  }
+
+  function viewWork(){
+    var h = '<div class="seg">';
+    h += '<button data-act="worktab" data-v="projects" aria-pressed="' + (workTab === "projects") + '">Projects</button>';
+    h += '<button data-act="worktab" data-v="business" aria-pressed="' + (workTab === "business") + '">Business</button>';
+    h += '</div>';
+    return h + (workTab === "business" ? viewBiz() : viewProjects());
   }
 
   var LSTAGES = ["lead","spoken","offer","customer"];
@@ -538,16 +571,16 @@
   function viewProjects(){
     var counts = {idea:0, doing:0, waiting:0, done:0};
     S.projects.forEach(function(p){ if(counts[p.status] != null) counts[p.status]++; });
-    var h = '<div class="card"><div class="sec"><h2>What we are working on</h2><div class="rule"></div></div>';
+    var h = '<div class="card"><h2 class="serif">What we are working on</h2>';
     h += '<p class="sub">Everything moving between you and Instinct. Tap a status to move it.</p>';
     var tally = "";
     PSTAGES.forEach(function(st){
       if(counts[st]) tally += '<span class="tag ' + st + '">' + counts[st] + " " + st + '</span>';
     });
     if(tally) h += '<div class="tally">' + tally + '</div>';
-    if(!S.projects.length) h += '<p class="empty">Nothing here yet. Add the first thing you are working on.</p>';
+    if(!S.projects.length) h += '<p class="empty" style="margin-top:14px">Nothing here yet. Add the first thing you are working on.</p>';
     S.projects.forEach(function(p){
-      h += '<div class="item">';
+      h += '<div class="item col">';
       h += '<div class="head"><p class="title' + (p.status === "done" ? " done" : "") + '">' + esc(p.title) + '</p>';
       h += '<button class="x" data-act="pdel" data-id="' + p.id + '" aria-label="Delete">×</button></div>';
       h += '<div class="statusrow">';
@@ -563,51 +596,63 @@
     });
     h += '<label class="fld" for="pnew">Add something to track</label>';
     h += '<div class="row" style="gap:8px"><input id="pnew" type="text" placeholder="A project" data-act="pinput">';
-    h += '<button class="btn gold" data-act="padd" type="button">Add</button></div></div>';
+    h += '<button class="btn primary small" data-act="padd" type="button">Add</button></div></div>';
     return h;
   }
 
-  function viewFiles(){
-    var h = '<div class="card"><h2>My links</h2><p class="sub">Anything you want one tap away.</p>';
-    if(!S.files.length) h += '<p class="empty">No links yet.</p>';
-    S.files.forEach(function(f){
-      h += '<div class="item" style="align-items:center">';
-      h += '<div class="body"><a class="link" href="' + esc(f.url) + '" target="_blank" rel="noopener">';
-      h += '<div class="t">' + esc(f.title) + '</div><div class="u">' + esc(f.url.replace(/^https?:\/\//,"")) + '</div></a></div>';
-      h += '<button class="x" data-act="fdel" data-id="' + f.id + '" aria-label="Delete">×</button>';
+  function viewBiz(){
+    var h = '<div class="card"><h2 class="serif">Ideas you are testing</h2>';
+    h += '<p class="sub">One card per idea, with the next tiny step on it.</p>';
+    if(!S.biz.length) h += '<p class="empty">No ideas yet.</p>';
+    S.biz.forEach(function(b){
+      h += '<div class="item col">';
+      h += '<div class="head"><p class="title" style="flex:1">' + esc(b.name) + '</p>';
+      h += '<button class="x" data-act="bdel" data-id="' + b.id + '" aria-label="Delete">×</button></div>';
+      h += '<div style="margin-top:10px"><select data-act="bstatus" data-id="' + b.id + '" aria-label="Status">' +
+           ["idea","testing","live","parked"].map(function(s){
+             return '<option value="' + s + '"' + (b.status === s ? " selected" : "") + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>';
+           }).join("") + '</select></div>';
+      if(b.note) h += '<p class="meta">' + esc(b.note) + '</p>';
+      h += '<label class="fld">Next action</label>';
+      h += '<input type="text" data-act="bnext" data-id="' + b.id + '" placeholder="The next tiny step" value="' + esc(b.next) + '">';
       h += '</div>';
     });
-    h += '<label class="fld" for="ftitle">Add a link</label>';
-    h += '<input id="ftitle" type="text" placeholder="Name" data-act="finput">';
-    h += '<input id="furl" type="text" placeholder="https://" inputmode="url" style="margin-top:8px" data-act="finput">';
-    h += '<button class="btn gold" data-act="fadd" type="button" style="margin-top:10px;width:100%">Add link</button>';
-    h += '</div>';
+    h += '<label class="fld" for="bnew">Add an idea</label>';
+    h += '<div class="row" style="gap:8px"><input id="bnew" type="text" placeholder="Idea" data-act="binput">';
+    h += '<button class="btn primary small" data-act="badd" type="button">Add</button></div></div>';
 
-    h += '<div class="card"><h2>Your data</h2><p class="sub">Stored on this phone only, never sent anywhere. Clearing your browser data would wipe it.</p>';
-    h += '<button class="btn" data-act="data" type="button">Backup or restore</button>';
-    h += '<button class="btn ghost" data-act="setupopen" type="button" style="margin-top:8px">Paste a setup link</button></div>';
+    h += '<div class="card"><h2 class="serif">People</h2>';
+    h += '<p class="sub">Anyone you are talking to about the business, and where each one stands.</p>';
+    if(!S.leads.length) h += '<p class="empty">Nobody yet. The first person you speak to goes here.</p>';
+    S.leads.forEach(function(l){
+      h += '<div class="item col">';
+      h += '<div class="head"><p class="title">' + esc(l.name) + '</p>';
+      h += '<button class="x" data-act="ldel" data-id="' + l.id + '" aria-label="Delete">×</button></div>';
+      h += '<div style="margin-top:8px"><select data-act="lstage" data-id="' + l.id + '" aria-label="Stage">' +
+           LSTAGES.map(function(st){
+             return '<option value="' + st + '"' + (l.stage === st ? " selected" : "") + '>' + STAGE_LABEL[st] + '</option>';
+           }).join("") + '</select></div>';
+      h += '<textarea class="step" rows="1" data-act="lnote" data-id="' + l.id + '" placeholder="What was said, what happens next">' + esc(l.note) + '</textarea>';
+      h += '</div>';
+    });
+    h += '<label class="fld" for="lnew">Add someone</label>';
+    h += '<input id="lnew" type="text" placeholder="Name" data-act="linput">';
+    h += '<button class="btn primary" data-act="ladd" type="button" style="margin-top:10px;width:100%">Add person</button>';
+    h += '</div>';
     return h;
   }
 
-  var VIEWS = {today:viewToday, learning:viewLearning, goals:viewGoals, projects:viewProjects, business:viewBiz, files:viewFiles};
-  var TITLES = {today:["Today",""], learning:["Learning","Seder, streak and the notebook"],
-                goals:["Goals",""], projects:["Projects","Everything we are working on"],
-                business:["Business",""], files:["Files",""]};
-  function autoGrowAll(){
-    var els = document.querySelectorAll("textarea.step");
-    for(var i = 0; i < els.length; i++){
-      els[i].style.height = "auto";
-      els[i].style.height = els[i].scrollHeight + "px";
-    }
-  }
+  var VIEWS = {today:viewToday, goals:viewGoals, bank:viewBank, progress:viewProgress, message:viewMessage, work:viewWork};
+  var TITLES = {today:["Today",""], goals:["Goals",""], bank:["Goal Bank",""],
+                progress:["Progress",""], message:["Message",""], work:["Work",""]};
 
   var NAV = [
-    ["today","Today",'<path d="M12 3v18M3 12h18"/>'],
-    ["learning","Learning",'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h8M8 11h6"/>'],
+    ["today","Today",'<path d="M12 4v16M4 12h16"/>'],
     ["goals","Goals",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>'],
-    ["projects","Projects",'<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/>'],
-    ["business","Business",'<path d="M3 20h18M6 20V10m6 10V4m6 16v-7"/>'],
-    ["files","Files",'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>']
+    ["bank","Bank",'<path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>'],
+    ["progress","Progress",'<path d="M4 20h16"/><path d="M7 20v-6m5 6V8m5 12v-9"/>'],
+    ["message","Message",'<path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>'],
+    ["work","Work",'<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>']
   ];
 
   function renderNav(){
@@ -615,6 +660,13 @@
       return '<button data-act="tab" data-tab="' + n[0] + '"' + (tab === n[0] ? ' aria-current="page"' : '') + '>' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + n[2] + '</svg><span>' + n[1] + '</span></button>';
     }).join("");
+  }
+  function autoGrowAll(){
+    var els = document.querySelectorAll("textarea.step");
+    for(var i = 0; i < els.length; i++){
+      els[i].style.height = "auto";
+      els[i].style.height = els[i].scrollHeight + "px";
+    }
   }
   function render(){
     document.getElementById("htitle").textContent = TITLES[tab][0];
@@ -647,30 +699,26 @@
     if(!el) return;
     var act = el.getAttribute("data-act");
     var id = el.getAttribute("data-id");
-    var k = dkey();
 
     if(act === "tab"){ tab = el.getAttribute("data-tab"); if(location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); render(); window.scrollTo(0,0); return; }
-    if(act === "toggle"){
-      var key = el.getAttribute("data-k");
-      var cur = getDay(k);
-      var patch = {}; patch[key] = !cur[key];
-      setDay(k, patch); render(); return;
-    }
-    if(act === "hidetip"){ S.tipHidden = true; save(); render(); return; }
+    if(act === "worktab"){ workTab = el.getAttribute("data-v"); render(); return; }
+    if(act === "step"){ tapStep(id, 1); render(); return; }
+    if(act === "stepminus"){ tapStep(id, -1); render(); return; }
+
     if(act === "qadd"){
-      var qi = document.getElementById("qnew");
-      var v = qi.value.trim(); if(!v) return;
-      S.questions.push({id:"q" + Date.now(), text:v, done:false}); save(); render();
-      document.getElementById("qnew").focus(); return;
+      var qi = document.getElementById("qnew"); var v = qi.value.trim(); if(!v) return;
+      S.questions.push({id:"q" + Date.now(), text:v, done:false}); save(); render(); return;
     }
-    if(act === "qdone"){ S.questions.forEach(function(q){ if(q.id === id) q.done = !q.done; }); save(); render(); return; }
+    if(act === "qdone"){ S.questions.forEach(function(q){ if(q.id === id) q.done = !q.done; }); save(true); render(); return; }
     if(act === "qdel"){ S.questions = S.questions.filter(function(q){ return q.id !== id; }); save(); render(); return; }
-    if(act === "gadd"){
-      var gi = document.getElementById("gnew"); var gv = gi.value.trim(); if(!gv) return;
-      S.goals.push({id:"g" + Date.now(), area:gv, step:"", done:false}); save(); render(); return;
+
+    if(act === "gbadd"){
+      var gi = document.getElementById("gbnew"); var gv = gi.value.trim(); if(!gv) return;
+      S.goalbank = S.goalbank || [];
+      S.goalbank.push({id:"gb" + Date.now(), text:gv}); save(); render(); return;
     }
-    if(act === "gdone"){ S.goals.forEach(function(g){ if(g.id === id) g.done = !g.done; }); save(); render(); return; }
-    if(act === "gdel"){ S.goals = S.goals.filter(function(g){ return g.id !== id; }); save(); render(); return; }
+    if(act === "gbdel"){ S.goalbank = (S.goalbank || []).filter(function(g){ return g.id !== id; }); save(); render(); return; }
+
     if(act === "padd"){
       var pi = document.getElementById("pnew"); var pv = pi.value.trim(); if(!pv) return;
       S.projects.push({id:"p" + Date.now(), title:pv, status:"idea", next:"", note:""}); save(); render(); return;
@@ -686,11 +734,13 @@
       S.leads.push({id:"l" + Date.now(), name:lv, stage:"lead", note:""}); save(); render(); return;
     }
     if(act === "ldel"){ S.leads = S.leads.filter(function(l){ return l.id !== id; }); save(); render(); return; }
+
     if(act === "badd"){
       var bi = document.getElementById("bnew"); var bv = bi.value.trim(); if(!bv) return;
       S.biz.push({id:"b" + Date.now(), name:bv, status:"idea", note:"", next:""}); save(); render(); return;
     }
     if(act === "bdel"){ S.biz = S.biz.filter(function(b){ return b.id !== id; }); save(); render(); return; }
+
     if(act === "fadd"){
       var t = document.getElementById("ftitle").value.trim();
       var u = document.getElementById("furl").value.trim();
@@ -699,6 +749,24 @@
       S.files.push({id:"f" + Date.now(), title:t, url:u}); save(); render(); return;
     }
     if(act === "fdel"){ S.files = S.files.filter(function(f){ return f.id !== id; }); save(); render(); return; }
+
+    if(act === "msgcopy"){
+      var ta = document.getElementById("msg");
+      var val = ta ? ta.value : "";
+      if(!val.trim()){ flash("Nothing to copy yet"); return; }
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(val).then(function(){ flash("Copied"); }, function(){ ta.select(); flash("Press and hold to copy"); });
+        } else { ta.select(); document.execCommand("copy"); flash("Copied"); }
+      }catch(err){ ta.select(); flash("Press and hold to copy"); }
+      return;
+    }
+    if(act === "msgclear"){
+      var mt = document.getElementById("msg");
+      if(mt && mt.value && !confirm("Clear the note?")) return;
+      S.message = ""; save(); render(); return;
+    }
+
     if(act === "data"){
       document.getElementById("dataText").value = JSON.stringify(S, null, 2);
       document.getElementById("dataDlg").showModal(); return;
@@ -726,27 +794,29 @@
     var act = el.getAttribute("data-act");
     var id = el.getAttribute("data-id");
     var k = dkey();
-    if(act === "focus"){ var p1 = {}; p1.focus = el.value; setDay(k, p1); return; }
-    if(act === "note"){ var p2 = {}; p2.note = el.value; setDay(k, p2); return; }
-    if(act === "sugya"){ S.sugya = el.value; save(); return; }
+    if(act === "focus"){
+      var day = S.days[k] || {};
+      day.focus = el.value; S.days[k] = day; save(true); return;
+    }
+    if(act === "sugya"){ S.sugya = el.value; save(true); return; }
+    if(act === "msg"){ S.message = el.value; save(true); return; }
     if(act === "gstep"){ S.goals.forEach(function(g){ if(g.id === id) g.step = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
-    if(act === "bnext"){ S.biz.forEach(function(b){ if(b.id === id) b.next = el.value; }); save(); return; }
-    if(act === "pnext"){ S.projects.forEach(function(p){ if(p.id === id) p.next = el.value; }); save(); return; }
-    if(act === "pnote"){ S.projects.forEach(function(p){ if(p.id === id) p.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
-    if(act === "lnote"){ S.leads.forEach(function(l){ if(l.id === id) l.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
+    if(act === "bnext"){ S.biz.forEach(function(b){ if(b.id === id) b.next = el.value; }); save(true); return; }
+    if(act === "pnext"){ S.projects.forEach(function(p){ if(p.id === id) p.next = el.value; }); save(true); return; }
+    if(act === "pnote"){ S.projects.forEach(function(p){ if(p.id === id) p.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
+    if(act === "lnote"){ S.leads.forEach(function(l){ if(l.id === id) l.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
   });
 
   document.addEventListener("change", function(e){
     var el = e.target.closest("[data-act]");
     if(!el) return;
+    var id = el.getAttribute("data-id");
     if(el.getAttribute("data-act") === "bstatus"){
-      var id = el.getAttribute("data-id");
       S.biz.forEach(function(b){ if(b.id === id) b.status = el.value; });
       save(); render();
     }
     if(el.getAttribute("data-act") === "lstage"){
-      var lid = el.getAttribute("data-id");
-      S.leads.forEach(function(l){ if(l.id === lid) l.stage = el.value; });
+      S.leads.forEach(function(l){ if(l.id === id) l.stage = el.value; });
       save();
     }
   });
@@ -757,10 +827,10 @@
     if(!el) return;
     var act = el.getAttribute("data-act");
     if(act === "qinput"){ e.preventDefault(); document.querySelector('[data-act="qadd"]').click(); }
-    if(act === "ginput"){ e.preventDefault(); document.querySelector('[data-act="gadd"]').click(); }
     if(act === "binput"){ e.preventDefault(); document.querySelector('[data-act="badd"]').click(); }
     if(act === "pinput"){ e.preventDefault(); document.querySelector('[data-act="padd"]').click(); }
     if(act === "linput"){ e.preventDefault(); document.querySelector('[data-act="ladd"]').click(); }
+    if(act === "gbinput"){ e.preventDefault(); document.querySelector('[data-act="gbadd"]').click(); }
   });
 
   document.getElementById("closeDlg").addEventListener("click", function(){
