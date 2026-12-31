@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Dashboard</title>
+<title>Work Hub</title>
 <meta name="theme-color" content="#f7f2e6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Dashboard">
+<meta name="apple-mobile-web-app-title" content="Work Hub">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -25,7 +25,7 @@
     padding-bottom:calc(78px + env(safe-area-inset-bottom));
     -webkit-text-size-adjust:100%;
   }
-  .serif,h1,h2,.bigdate,.sectgoal,.bankitem{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+  .serif,h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
   header{
     position:sticky;top:0;z-index:20;
     padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
@@ -45,8 +45,6 @@
   .note{background:var(--sand);border:1px solid var(--sand-line);border-radius:14px;padding:12px 14px;
     font-size:14px;line-height:1.45;color:#4c574e;margin:10px 0 0}
   .note b{color:var(--ink);font-weight:600}
-  .bigdate{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.15}
-  .heb{font-size:13px;color:var(--dim);margin:4px 0 0}
   label.fld{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:16px 0 6px}
   input[type=text],textarea,select{
     width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);
@@ -62,33 +60,13 @@
   .btn.small{min-height:38px;padding:0 14px;font-size:14px}
   .btn.ghost{background:transparent}
   .x{background:transparent;border:0;color:var(--dim);font-size:20px;line-height:1;padding:8px;cursor:pointer}
-  .tick{
-    width:34px;height:34px;min-width:34px;border-radius:999px;border:1.6px solid var(--line);
-    background:#fff;color:transparent;font-size:16px;line-height:1;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;margin-top:1px;flex:0 0 auto;
-  }
-  .tick[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
-  .step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
-  .step:first-of-type{border-top:0;padding-top:4px}
-  .stepbody{flex:1;min-width:0}
-  .stext{margin:0;font-size:15.5px;line-height:1.35}
-  .stext.struck{color:var(--dim);text-decoration:line-through}
-  .smeta{margin:5px 0 0;font-size:12.5px;color:var(--dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .cad{display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;
-    background:var(--chip);color:var(--chipink);font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
-  .cad.one{background:var(--amberbg);color:var(--amber)}
-  .ctrls{display:flex;gap:6px;align-items:center;flex:0 0 auto}
-  .pill{min-height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--green);background:#fff;
-    color:var(--green);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
-  .pill:active{background:var(--chip)}
-  .pill.minus{border-color:var(--line);color:var(--dim);min-width:34px;padding:0 8px;font-weight:400}
-  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
   .tag{display:inline-flex;align-items:center;height:23px;padding:0 10px;border-radius:999px;
     background:var(--chip);color:var(--chipink);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
   .tag.idea{background:var(--sand);color:#6b6250}
   .tag.doing{background:var(--chip);color:var(--chipink)}
   .tag.waiting{background:var(--amberbg);color:var(--amber)}
   .tag.done{background:#dcebe0;color:#2c5a41}
+  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
   .statusrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
   .statusrow .chip{flex:0 0 auto;min-height:34px;padding:0 14px;font-size:13.5px;border-radius:999px;
     border:1px solid var(--line);background:#fff;color:var(--dim);cursor:pointer;font:inherit}
@@ -98,6 +76,7 @@
   .statusrow .chip[aria-pressed=true][data-v=idea]{background:#6b6250;border-color:#6b6250;color:#fff}
   .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
   .item:first-of-type{border-top:0}
+  .tally + .item{border-top:0;padding-top:14px}
   .item.col{flex-direction:column;align-items:stretch;gap:0}
   .item .head{display:flex;align-items:flex-start;gap:10px}
   .item .head .title{flex:1}
@@ -107,31 +86,6 @@
   .item .meta{margin:4px 0 0;font-size:13px;color:var(--dim);word-break:break-word}
   .item textarea.step{min-height:44px;margin-top:8px;padding:10px 12px;font-size:15px;resize:none;overflow:hidden}
   .empty{color:var(--dim);font-size:14px;padding:4px 0 2px;margin:0}
-  .pill.primary{background:var(--green);border-color:var(--green);color:#fff}
-  .pill.primary:active{background:#274d3a}
-  .pill.on{background:var(--chip);border-color:#c9dcc9;color:var(--chipink);font-weight:500}
-  .pill.amber{background:#fff;border-color:var(--amber);color:var(--amber)}
-  .pill.amber.on{background:var(--amberbg);border-color:#e0c896;color:#7a5a1c}
-  .heat{overflow-x:auto;padding-bottom:4px;margin-top:10px}
-  .heatgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;width:max-content}
-  .hc{border-radius:3px;background:#eee3cf}
-  .hc.l1{background:#cfe3d3}.hc.l2{background:#8fbfa1}.hc.l3{background:#4e8a6a}.hc.l4{background:#2e5c45}
-  .hc.future{background:transparent;border:1px dashed #e0d3ba}
-  .legend{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);margin-top:8px}
-  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
-  .chart{margin-top:12px}
-  .chart svg{width:100%;height:auto;display:block}
-  .rings{display:flex;gap:10px;overflow-x:auto;padding:4px 0 6px}
-  .ring{flex:0 0 auto;width:96px;text-align:center}
-  .ring b{display:block;font-size:13px;font-weight:600;margin-top:6px;color:var(--ink)}
-  .ring span{display:block;font-size:11.5px;color:var(--dim);margin-top:1px}
-  .checkrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
-  .checkrow:first-of-type{border-top:0}
-  .secnum{font-size:11px;letter-spacing:.14em;color:var(--green2);margin:0 0 6px;text-transform:uppercase;font-weight:700}
-  .sectgoal{margin:0;font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-  .focusline{font-size:13.5px;color:var(--amber);margin:8px 0 0}
-  .bar{height:7px;border-radius:999px;background:var(--sand);overflow:hidden;margin:10px 0 0}
-  .bar i{display:block;height:100%;background:var(--green2);border-radius:999px}
   .seg{display:flex;gap:6px;background:var(--sand);border-radius:999px;padding:4px;margin:0 0 14px}
   .seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:#5c6a60;
     font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -174,7 +128,7 @@
 </head>
 <body>
 <header>
-  <h1 id="htitle">Today</h1>
+  <h1 id="htitle">Work</h1>
   <p id="hsub"></p>
 </header>
 <main id="main"></main>
@@ -198,14 +152,13 @@
   var KEY = "bgdash.v1";
   var broken = false;
   var S = null;
-  var tab = "today";
+  var tab = "work";
   var workTab = "projects";
 
   function fresh(){
     return {
-      v:1, days:{}, sugya:"", questions:[], goals:[], sections:[], goalbank:[],
-      projects:[], biz:[], leads:[], files:[], message:"",
-      tipHidden:false, setupDone:false
+      v:1, projects:[], biz:[], leads:[], files:[], message:"",
+      setupDone:false
     };
   }
 
@@ -223,17 +176,11 @@
   // True once there is anything worth keeping on this phone.
   function hasData(s){
     if(!s) return false;
-    if(s.sugya && String(s.sugya).trim()) return true;
-    if(s.questions && s.questions.length) return true;
-    if(s.goals && s.goals.length) return true;
+    if(s.projects && s.projects.length) return true;
     if(s.biz && s.biz.length) return true;
+    if(s.leads && s.leads.length) return true;
     if(s.files && s.files.length) return true;
-    if(s.days){
-      for(var k in s.days){
-        var d = s.days[k];
-        if(d && (d.am || d.pm || d.night || (d.note && String(d.note).trim()) || (d.focus && String(d.focus).trim()))) return true;
-      }
-    }
+    if(s.message && String(s.message).trim()) return true;
     return false;
   }
 
@@ -343,397 +290,13 @@
     flashT = setTimeout(function(){ el.classList.remove("on"); }, 1400);
   }
 
-  function dkey(d){
-    d = d || new Date();
-    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-  }
-  function shortDate(k){
-    if(!k) return "";
-    var p = k.split("-");
-    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1];
-    return (+p[2]) + " " + m;
-  }
-  function weekKey(d){
-    d = d || new Date();
-    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    t.setDate(t.getDate() - ((t.getDay() + 6) % 7));
-    return dkey(t);
-  }
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
-  function hebDate(){
-    try{ return new Intl.DateTimeFormat("en-u-ca-hebrew",{day:"numeric",month:"long",year:"numeric"}).format(new Date()); }
-    catch(e){ return ""; }
-  }
-  function longDate(){
-    try{ return new Intl.DateTimeFormat("en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date()); }
-    catch(e){ return dkey(); }
-  }
-
-  /* ---------- steps ---------- */
-
-  var TYPES = {daily:"Daily", when:"When it happens", weekly:"Weekly", oneoff:"One-off"};
-
-  function weekOf(k){
-    var p = k.split("-");
-    var d = new Date(+p[0], +p[1]-1, +p[2]);
-    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-    return dkey(d);
-  }
-  function doneThisWeek(st, w){
-    var m = st.checks || {}, k;
-    for(k in m){ if(weekOf(k) === w) return true; }
-    return false;
-  }
-  function stepDone(st, k, w){
-    if(st.type === "daily") return !!(st.ticks && st.ticks[k]);
-    if(st.type === "weekly") return doneThisWeek(st, w);
-    if(st.type === "oneoff") return !!st.done;
-    return false;
-  }
-  function stepStats(st){
-    var n = 0, last = "", k;
-    if(st.type === "daily"){ var t = st.ticks || {}; for(k in t){ n++; if(k > last) last = k; } }
-    else if(st.type === "weekly"){ var c = st.checks || {}; for(k in c){ n++; if(k > last) last = k; } }
-    else if(st.type === "when"){
-      var l = st.logs || {}; for(k in l){ n += l[k]; if(k > last) last = k; }
-      if(!n && st.count){ n = st.count; last = st.last || ""; }
-    }
-    else { n = st.done ? 1 : 0; last = st.doneDate || ""; }
-    return {n:n, last:last};
-  }
-  // every date on which anything happened, and how much
-  function activity(){
-    var out = {};
-    function add(k, n){ if(!k) return; out[k] = (out[k] || 0) + (n || 1); }
-    (S.sections || []).forEach(function(sec){
-      (sec.steps || []).forEach(function(st){
-        var k;
-        if(st.type === "daily"){ for(k in (st.ticks || {})) add(k, 1); }
-        else if(st.type === "when"){ for(k in (st.logs || {})) add(k, st.logs[k]); }
-        else if(st.type === "weekly"){ for(k in (st.checks || {})) add(k, 1); }
-        else if(st.done) add(st.doneDate || dkey(), 1);
-      });
-    });
-    return out;
-  }
-  function findStep(id){
-    var found = null;
-    (S.sections || []).forEach(function(sec){
-      (sec.steps || []).forEach(function(x){ if(x.id === id) found = x; });
-    });
-    return found;
-  }
-  function tapStep(id, dir){
-    var st = findStep(id);
-    if(!st) return;
-    var k = dkey(), w = weekKey();
-    if(st.type === "daily"){
-      st.ticks = st.ticks || {};
-      if(st.ticks[k]) delete st.ticks[k]; else st.ticks[k] = 1;
-    } else if(st.type === "when"){
-      st.logs = st.logs || {};
-      var cur = st.logs[k] || 0;
-      if(dir === -1){ if(cur > 1) st.logs[k] = cur - 1; else delete st.logs[k]; }
-      else st.logs[k] = cur + 1;
-      if(st.count){ st.count = 0; st.last = ""; }
-    } else if(st.type === "weekly"){
-      st.checks = st.checks || {};
-      if(doneThisWeek(st, w)){
-        var m = st.checks, kk;
-        for(kk in m){ if(weekOf(kk) === w) delete m[kk]; }
-      } else { st.checks[k] = 1; }
-    } else {
-      st.done = !st.done;
-      st.doneDate = st.done ? k : "";
-    }
-    save(true);
-  }
-  function allSteps(type){
-    var out = [];
-    (S.sections || []).forEach(function(sec){
-      (sec.steps || []).forEach(function(st){ if(!type || st.type === type) out.push(st); });
-    });
-    return out;
-  }
-
-  function stepHTML(st, k, w){
-    var on = stepDone(st, k, w), stats = stepStats(st);
-    var meta = stats.n ? ("Done ×" + stats.n + (stats.last ? " · last " + shortDate(stats.last) : "")) : "Nothing yet";
-    if(st.type === "oneoff") meta = st.done ? "Done" : "Nothing yet";
-    var h = '<div class="step">';
-    h += '<div class="stepbody"><p class="stext' + (st.type === "oneoff" && st.done ? " struck" : "") + '">' + esc(st.text) + '</p>';
-    h += '<p class="smeta"><span class="cad' + (st.type === "oneoff" ? " one" : "") + '">' + TYPES[st.type] + '</span><span>' + meta + '</span></p></div>';
-    if(st.type === "when"){
-      h += '<div class="ctrls">';
-      h += '<button class="pill minus" data-act="stepminus" data-id="' + st.id + '" aria-label="One fewer">−</button>';
-      h += '<button class="pill" data-act="step" data-id="' + st.id + '">Log</button>';
-      h += '</div>';
-    } else if(st.type === "daily"){
-      h += '<button class="pill ' + (on ? "on" : "primary") + '" data-act="step" data-id="' + st.id + '">' + (on ? "Ticked" : "Tick today") + '</button>';
-    } else if(st.type === "weekly"){
-      h += '<button class="pill amber ' + (on ? "on" : "") + '" data-act="step" data-id="' + st.id + '">' + (on ? "Checked in" : "Check in") + '</button>';
-    } else {
-      h += '<button class="tick" data-act="step" data-id="' + st.id + '" aria-pressed="' + on + '" aria-label="Done">✓</button>';
-    }
-    h += '</div>';
-    return h;
-  }
-
-  function groupCard(title, sub, list, k, w){
-    if(!list.length) return "";
-    var done = 0;
-    list.forEach(function(st){ if(stepDone(st, k, w)) done++; });
-    var h = '<div class="card"><h2 class="serif">' + title + '</h2>';
-    if(sub) h += '<p class="sub">' + sub + '</p>';
-    h += '<p class="hint" style="margin:0 0 6px">' + done + ' of ' + list.length + ' today</p>';
-    list.forEach(function(st){ h += stepHTML(st, k, w); });
-    h += '</div>';
-    return h;
-  }
 
   /* ---------- views ---------- */
-
-  function viewToday(){
-    var k = dkey(), w = weekKey(), h = "";
-    var d = S.days[k] || {};
-    h += '<div class="card"><p class="bigdate">' + esc(longDate()) + '</p>';
-    if(hebDate()) h += '<p class="heb">' + esc(hebDate()) + '</p>';
-    h += '<label class="fld" for="focus">Today\'s one thing</label>';
-    h += '<input id="focus" type="text" data-act="focus" placeholder="The one thing that would make today count" value="' + esc(d.focus || "") + '">';
-    h += '<div class="note"><b>How this works.</b> Daily is a tick once a day. When it happens, log it each time and a missed day is fine. Weekly is judged once a week. One-off milestones live on their goal page.</div>';
-    h += '</div>';
-
-    var daily = allSteps("daily"), when = allSteps("when"), weekly = allSteps("weekly");
-    if(!daily.length && !when.length && !weekly.length){
-      h += '<div class="card"><p class="empty">Your steps appear here once the goals are loaded.</p></div>';
-    }
-    h += groupCard("Daily", "Tick once a day. Nothing breaks if you miss one.", daily, k, w);
-    h += groupCard("When it happens", "Log it each time. Missing a day is fine.", when, k, w);
-    h += groupCard("Weekly", "Judge it once a week.", weekly, k, w);
-    return h;
-  }
-
-  function viewGoals(){
-    var k = dkey(), w = weekKey(), h = "";
-    if(!S.sections || !S.sections.length){
-      h += '<div class="card"><h2 class="serif">Goals</h2><p class="empty">Nothing loaded yet.</p></div>';
-      return h;
-    }
-    S.sections.forEach(function(sec, i){
-      h += '<div class="card">';
-      h += '<p class="secnum">' + (i + 1) + ' · ' + esc(sec.title) + '</p>';
-      h += '<h2 class="sectgoal">' + esc(sec.goal) + '</h2>';
-      if(sec.focus) h += '<p class="focusline">' + esc(sec.focus) + '</p>';
-      h += '<div style="margin-top:8px">';
-      (sec.steps || []).forEach(function(st){ h += stepHTML(st, k, w); });
-      h += '</div></div>';
-    });
-    return h;
-  }
-
-  function viewBank(){
-    var h = '<div class="card"><h2 class="serif">Goal bank</h2>';
-    h += '<p class="sub">Future goals, parked. They count towards nothing until you start one.</p>';
-    h += '<div class="note">Nothing here needs a tick. When you want to start one, say so and it moves into your goals.</div>';
-    if(!S.goalbank || !S.goalbank.length) h += '<p class="empty" style="margin-top:14px">Nothing parked.</p>';
-    (S.goalbank || []).forEach(function(g){
-      h += '<div class="item" style="align-items:center">';
-      h += '<div class="body"><p class="bankitem" style="margin:0;font-size:17px">' + esc(g.text) + '</p></div>';
-      h += '<button class="x" data-act="gbdel" data-id="' + g.id + '" aria-label="Delete">×</button>';
-      h += '</div>';
-    });
-    h += '<label class="fld" for="gbnew">Park something</label>';
-    h += '<div class="row" style="gap:8px"><input id="gbnew" type="text" placeholder="A goal for later" data-act="gbinput">';
-    h += '<button class="btn primary small" data-act="gbadd" type="button">Add</button></div>';
-    h += '</div>';
-    return h;
-  }
-
-  function level(n){ return n >= 6 ? 4 : n >= 3 ? 3 : n >= 1 ? 2 : 0; }
-
-  function heatmapHTML(act, weeks){
-    var today = dkey(), w = weekKey(), cells = [], start = w;
-    var d0 = new Date(+start.slice(0,4), +start.slice(5,7)-1, +start.slice(8,10));
-    d0.setDate(d0.getDate() - 7 * (weeks - 1));
-    var h = '<div class="heat"><div class="heatgrid">';
-    for(var wi = 0; wi < weeks; wi++){
-      for(var di = 0; di < 7; di++){
-        var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + wi*7 + di);
-        var k = dkey(d);
-        var cls = k > today ? "hc future" : "hc l" + level(act[k] || 0);
-        h += '<div class="' + cls + '" title="' + k + '"></div>';
-      }
-    }
-    h += '</div></div>';
-    return h;
-  }
-
-  function weeklyChartHTML(act, weeks){
-    var w = weekKey(), totals = [], labels = [], max = 1;
-    var d0 = new Date(+w.slice(0,4), +w.slice(5,7)-1, +w.slice(8,10));
-    d0.setDate(d0.getDate() - 7 * (weeks - 1));
-    for(var i = 0; i < weeks; i++){
-      var total = 0, k;
-      for(var j = 0; j < 7; j++){
-        var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i*7 + j);
-        total += act[dkey(d)] || 0;
-      }
-      totals.push(total);
-      if(total > max) max = total;
-      var lab = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i*7);
-      labels.push((lab.getMonth()+1) + "/" + lab.getDate());
-    }
-    var W = 320, H = 96, pad = 6;
-    var pts = totals.map(function(t, i){
-      var x = pad + (W - pad*2) * (i / (weeks - 1));
-      var y = H - pad - (H - pad*2) * (t / max);
-      return [Math.round(x), Math.round(y)];
-    });
-    var line = pts.map(function(p){ return p[0] + "," + p[1]; }).join(" ");
-    var h = '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
-    h += '<line x1="' + pad + '" y1="' + (H-pad) + '" x2="' + (W-pad) + '" y2="' + (H-pad) + '" stroke="#e6dcc8" stroke-width="1"/>';
-    h += '<polyline points="' + line + '" fill="none" stroke="#2e5c45" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-    pts.forEach(function(p){ h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="#2e5c45"/>'; });
-    h += '</svg></div>';
-    h += '<div class="row" style="justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:2px">';
-    h += '<span>' + labels[0] + '</span><span>' + labels[Math.floor(weeks/2)] + '</span><span>' + labels[weeks-1] + '</span></div>';
-    return h;
-  }
-
-  function ringsHTML(k, w){
-    var h = '<div class="rings">';
-    (S.sections || []).forEach(function(sec){
-      var steps = sec.steps || [];
-      if(!steps.length) return;
-      var touched = steps.filter(function(st){
-        if(st.type === "daily") return !!(st.ticks && st.ticks[k]);
-        if(st.type === "weekly") return doneThisWeek(st, w);
-        if(st.type === "oneoff") return !!st.done;
-        return !!(st.logs && st.logs[k]);
-      }).length;
-      var pct = Math.round(touched / steps.length * 100);
-      var r = 26, c = 2 * Math.PI * r;
-      var short = sec.title.split(",")[0].split("&")[0].trim();
-      h += '<div class="ring">';
-      h += '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">';
-      h += '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#eee3cf" stroke-width="6"/>';
-      h += '<circle cx="32" cy="32" r="' + r + '" fill="none" stroke="#2e5c45" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + (c*pct/100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 32 32)"/>';
-      h += '<text x="32" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="#22302a">' + pct + '%</text>';
-      h += '</svg>';
-      h += '<b>' + esc(short) + '</b><span>' + touched + ' of ' + steps.length + '</span>';
-      h += '</div>';
-    });
-    h += '</div>';
-    return h;
-  }
-
-  function viewProgress(){
-    var k = dkey(), w = weekKey(), act = activity(), h = "";
-
-    h += '<div class="card"><h2 class="serif">Every day</h2>';
-    h += '<p class="sub">Each square is a day. Steps ticked or logged and check-ins.</p>';
-    h += heatmapHTML(act, 14);
-    h += '<div class="legend"><span>Less</span><i style="background:#eee3cf"></i><i style="background:#cfe3d3"></i><i style="background:#8fbfa1"></i><i style="background:#4e8a6a"></i><i style="background:#2e5c45"></i><span>More</span></div>';
-    h += '</div>';
-
-    h += '<div class="card"><h2 class="serif">Activity per week</h2>';
-    h += '<p class="sub">Last 8 weeks. Everything you tick, log or check in.</p>';
-    h += weeklyChartHTML(act, 8);
-    h += '</div>';
-
-    h += '<div class="card"><h2 class="serif">This week</h2>';
-    h += '<p class="sub">Share of each goal\'s steps touched this week.</p>';
-    h += ringsHTML(k, w);
-    h += '</div>';
-
-    var weeklies = allSteps("weekly");
-    if(weeklies.length){
-      h += '<div class="card"><h2 class="serif">This period</h2>';
-      h += '<p class="sub">One tap when a goal has had its time this week. Tap again to undo.</p>';
-      weeklies.forEach(function(st){
-        var on = stepDone(st, k, w);
-        h += '<div class="checkrow"><div class="body"><p class="title" style="font-size:15px">' + esc(st.text) + '</p>';
-        h += '<p class="meta">Weekly · period from ' + shortDate(w) + '</p></div>';
-        h += '<button class="pill amber ' + (on ? "on" : "") + '" data-act="step" data-id="' + st.id + '">' + (on ? "Checked in" : "Check in") + '</button></div>';
-      });
-      h += '</div>';
-    }
-
-    h += '<div class="card"><h2 class="serif">Milestones</h2>';
-    h += '<p class="sub">The one-off goals, nothing else.</p>';
-    var any = false;
-    (S.sections || []).forEach(function(sec){
-      var ones = (sec.steps || []).filter(function(st){ return st.type === "oneoff"; });
-      if(!ones.length) return;
-      any = true;
-      var done = ones.filter(function(st){ return st.done; }).length;
-      h += '<div class="item col" style="padding:14px 0">';
-      h += '<p class="title" style="font-size:15px">' + esc(sec.title) + '</p>';
-      h += '<p class="meta">' + done + ' of ' + ones.length + ' done</p>';
-      h += '<div class="bar"><i style="width:' + Math.round(done/ones.length*100) + '%"></i></div>';
-      h += '</div>';
-    });
-    if(!any) h += '<p class="empty">No milestones in the goals yet.</p>';
-    h += '</div>';
-
-    h += '<div class="card"><h2 class="serif">Notebook</h2><p class="sub">The sugya and the questions worth asking.</p>';
-    h += '<label class="fld" for="sugya">What I am learning now</label>';
-    h += '<input id="sugya" type="text" data-act="sugya" value="' + esc(S.sugya) + '" placeholder="Masechta and sugya">';
-    h += '<label class="fld">Questions</label>';
-    if(!S.questions.length) h += '<p class="empty">Nothing yet.</p>';
-    S.questions.forEach(function(q){
-      h += '<div class="item" style="align-items:center">';
-      h += '<button class="tick" data-act="qdone" data-id="' + q.id + '" aria-pressed="' + (!!q.done) + '" aria-label="Answered">✓</button>';
-      h += '<div class="body"><p class="title' + (q.done ? " done" : "") + '">' + esc(q.text) + '</p></div>';
-      h += '<button class="x" data-act="qdel" data-id="' + q.id + '" aria-label="Delete">×</button>';
-      h += '</div>';
-    });
-    h += '<div class="row" style="margin-top:12px;gap:8px"><input id="qnew" type="text" placeholder="New question" data-act="qinput">';
-    h += '<button class="btn primary small" data-act="qadd" type="button">Add</button></div></div>';
-
-    h += '<div class="card"><h2 class="serif">Links</h2><p class="sub">One tap away.</p>';
-    if(!S.files.length) h += '<p class="empty">No links yet.</p>';
-    S.files.forEach(function(f){
-      h += '<div class="item" style="align-items:center">';
-      h += '<div class="body"><a class="link" href="' + esc(f.url) + '" target="_blank" rel="noopener">';
-      h += '<div class="t">' + esc(f.title) + '</div><div class="u">' + esc(f.url.replace(/^https?:\/\//,"")) + '</div></a></div>';
-      h += '<button class="x" data-act="fdel" data-id="' + f.id + '" aria-label="Delete">×</button>';
-      h += '</div>';
-    });
-    h += '<label class="fld" for="ftitle">Add a link</label>';
-    h += '<input id="ftitle" type="text" placeholder="Name" data-act="finput">';
-    h += '<input id="furl" type="text" placeholder="https://" inputmode="url" style="margin-top:8px" data-act="finput">';
-    h += '<button class="btn primary" data-act="fadd" type="button" style="margin-top:10px;width:100%">Add link</button>';
-    h += '<button class="btn ghost" data-act="setupopen" type="button" style="margin-top:8px;width:100%">Paste a setup link</button>';
-    h += '<button class="btn ghost" data-act="data" type="button" style="margin-top:8px;width:100%">Backup or restore</button>';
-    h += '</div>';
-    return h;
-  }
-
-  function viewMessage(){
-    var h = '<div class="card"><h2 class="serif">Message</h2>';
-    h += '<p class="sub">A note for Instinct. Write it here, copy it, send it however you like.</p>';
-    h += '<div class="note">This stays on this phone. Copying puts it on your clipboard so you can send it in iMessage.</div>';
-    h += '<label class="fld" for="msg">Your note</label>';
-    h += '<textarea id="msg" data-act="msg" placeholder="What I want to say" style="min-height:180px">' + esc(S.message || "") + '</textarea>';
-    h += '<div class="row" style="margin-top:12px;gap:8px">';
-    h += '<button class="btn primary" data-act="msgcopy" type="button">Copy</button>';
-    h += '<button class="btn ghost" data-act="msgclear" type="button">Clear</button>';
-    h += '</div></div>';
-    return h;
-  }
-
-  function viewWork(){
-    var h = '<div class="seg">';
-    h += '<button data-act="worktab" data-v="projects" aria-pressed="' + (workTab === "projects") + '">Projects</button>';
-    h += '<button data-act="worktab" data-v="business" aria-pressed="' + (workTab === "business") + '">Business</button>';
-    h += '</div>';
-    return h + (workTab === "business" ? viewBiz() : viewProjects());
-  }
 
   var LSTAGES = ["lead","spoken","offer","customer"];
   var STAGE_LABEL = {lead:"Lead", spoken:"Spoken", offer:"Offer out", customer:"Customer"};
@@ -761,7 +324,7 @@
       });
       h += '</div>';
       h += '<label class="fld">Next step</label>';
-      h += '<input type="text" data-act="pnext" data-id="' + p.id + '" placeholder="The next move" value="' + esc(p.next) + '">';
+      h += '<textarea class="step" rows="1" data-act="pnext" data-id="' + p.id + '" placeholder="The next move">' + esc(p.next) + '</textarea>';
       h += '<textarea class="step" rows="1" data-act="pnote" data-id="' + p.id + '" placeholder="Where it stands">' + esc(p.note) + '</textarea>';
       h += '</div>';
     });
@@ -785,7 +348,7 @@
            }).join("") + '</select></div>';
       if(b.note) h += '<p class="meta">' + esc(b.note) + '</p>';
       h += '<label class="fld">Next action</label>';
-      h += '<input type="text" data-act="bnext" data-id="' + b.id + '" placeholder="The next tiny step" value="' + esc(b.next) + '">';
+      h += '<textarea class="step" rows="1" data-act="bnext" data-id="' + b.id + '" placeholder="The next tiny step">' + esc(b.next) + '</textarea>';
       h += '</div>';
     });
     h += '<label class="fld" for="bnew">Add an idea</label>';
@@ -813,17 +376,58 @@
     return h;
   }
 
-  var VIEWS = {today:viewToday, goals:viewGoals, bank:viewBank, progress:viewProgress, message:viewMessage, work:viewWork};
-  var TITLES = {today:["Today",""], goals:["Goals",""], bank:["Goal Bank",""],
-                progress:["Progress",""], message:["Message",""], work:["Work",""]};
+  function viewWork(){
+    var h = '<div class="seg">';
+    h += '<button data-act="worktab" data-v="projects" aria-pressed="' + (workTab === "projects") + '">Projects</button>';
+    h += '<button data-act="worktab" data-v="business" aria-pressed="' + (workTab === "business") + '">Business</button>';
+    h += '</div>';
+    return h + (workTab === "business" ? viewBiz() : viewProjects());
+  }
+
+  function viewFiles(){
+    var h = '<div class="card"><h2 class="serif">Files</h2><p class="sub">Your documents, one tap away.</p>';
+    if(!S.files.length) h += '<p class="empty">No links yet.</p>';
+    S.files.forEach(function(f){
+      h += '<div class="item" style="align-items:center">';
+      h += '<div class="body"><a class="link" href="' + esc(f.url) + '" target="_blank" rel="noopener">';
+      h += '<div class="t">' + esc(f.title) + '</div><div class="u">' + esc(f.url.replace(/^https?:\/\//,"")) + '</div></a></div>';
+      h += '<button class="x" data-act="fdel" data-id="' + f.id + '" aria-label="Delete">×</button>';
+      h += '</div>';
+    });
+    h += '<label class="fld" for="ftitle">Add a link</label>';
+    h += '<input id="ftitle" type="text" placeholder="Name" data-act="finput">';
+    h += '<input id="furl" type="text" placeholder="https://" inputmode="url" style="margin-top:8px" data-act="finput">';
+    h += '<button class="btn primary" data-act="fadd" type="button" style="margin-top:10px;width:100%">Add link</button>';
+    h += '</div>';
+
+    h += '<div class="card"><h2 class="serif">Setup</h2>';
+    h += '<p class="sub">Moving to a new phone, or keeping a copy safe.</p>';
+    h += '<button class="btn ghost" data-act="setupopen" type="button" style="width:100%">Paste a setup link</button>';
+    h += '<button class="btn ghost" data-act="data" type="button" style="margin-top:8px;width:100%">Backup or restore</button>';
+    h += '</div>';
+    return h;
+  }
+
+  function viewMessage(){
+    var h = '<div class="card"><h2 class="serif">Message</h2>';
+    h += '<p class="sub">A note for Instinct. Write it here, copy it, send it however you like.</p>';
+    h += '<div class="note">This stays on this phone. Copying puts it on your clipboard so you can send it in iMessage.</div>';
+    h += '<label class="fld" for="msg">Your note</label>';
+    h += '<textarea id="msg" data-act="msg" placeholder="What I want to say" style="min-height:180px">' + esc(S.message || "") + '</textarea>';
+    h += '<div class="row" style="margin-top:12px;gap:8px">';
+    h += '<button class="btn primary" data-act="msgcopy" type="button">Copy</button>';
+    h += '<button class="btn ghost" data-act="msgclear" type="button">Clear</button>';
+    h += '</div></div>';
+    return h;
+  }
+
+  var VIEWS = {work:viewWork, files:viewFiles, message:viewMessage};
+  var TITLES = {work:["Work",""], files:["Files",""], message:["Message",""]};
 
   var NAV = [
-    ["today","Today",'<path d="M12 4v16M4 12h16"/>'],
-    ["goals","Goals",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>'],
-    ["bank","Bank",'<path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/>'],
-    ["progress","Progress",'<path d="M4 20h16"/><path d="M7 20v-6m5 6V8m5 12v-9"/>'],
-    ["message","Message",'<path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>'],
-    ["work","Work",'<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>']
+    ["work","Work",'<path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>'],
+    ["files","Files",'<path d="M4 7a2 2 0 0 1 2-2h3.6l2 2H18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>'],
+    ["message","Message",'<path d="M20 15a3 3 0 0 1-3 3H9l-5 3V6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3z"/>']
   ];
 
   function renderNav(){
@@ -855,7 +459,7 @@
   }
   function tabFromHash(){
     var h = (location.hash || "").replace("#", "");
-    return VIEWS[h] ? h : "today";
+    return VIEWS[h] ? h : "work";
   }
   window.addEventListener("hashchange", function(){
     if(importSeed()){ tab = tabFromHash(); render(); return; }
@@ -873,22 +477,6 @@
 
     if(act === "tab"){ tab = el.getAttribute("data-tab"); if(location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); render(); window.scrollTo(0,0); return; }
     if(act === "worktab"){ workTab = el.getAttribute("data-v"); render(); return; }
-    if(act === "step"){ tapStep(id, 1); render(); return; }
-    if(act === "stepminus"){ tapStep(id, -1); render(); return; }
-
-    if(act === "qadd"){
-      var qi = document.getElementById("qnew"); var v = qi.value.trim(); if(!v) return;
-      S.questions.push({id:"q" + Date.now(), text:v, done:false}); save(); render(); return;
-    }
-    if(act === "qdone"){ S.questions.forEach(function(q){ if(q.id === id) q.done = !q.done; }); save(true); render(); return; }
-    if(act === "qdel"){ S.questions = S.questions.filter(function(q){ return q.id !== id; }); save(); render(); return; }
-
-    if(act === "gbadd"){
-      var gi = document.getElementById("gbnew"); var gv = gi.value.trim(); if(!gv) return;
-      S.goalbank = S.goalbank || [];
-      S.goalbank.push({id:"gb" + Date.now(), text:gv}); save(); render(); return;
-    }
-    if(act === "gbdel"){ S.goalbank = (S.goalbank || []).filter(function(g){ return g.id !== id; }); save(); render(); return; }
 
     if(act === "padd"){
       var pi = document.getElementById("pnew"); var pv = pi.value.trim(); if(!pv) return;
@@ -949,8 +537,8 @@
       if(!sp){ flash("That does not look like a setup link. Copy the whole message and paste it in."); return; }
       if(act === "seedgo" && hasData(S) && !setupWarn){ setupWarn = true; render(); return; }
       applyState(sp);
-      setupText = ""; setupWarn = false; tab = "today";
-      try{ history.replaceState(null, "", location.pathname + location.search + "#today"); }catch(e){}
+      setupText = ""; setupWarn = false; tab = "work";
+      try{ history.replaceState(null, "", location.pathname + location.search + "#work"); }catch(e){}
       render(); flash("Set up"); window.scrollTo(0,0); return;
     }
     if(act === "seedcancel"){ setupWarn = false; setupText = ""; render(); return; }
@@ -964,16 +552,9 @@
     if(!el) return;
     var act = el.getAttribute("data-act");
     var id = el.getAttribute("data-id");
-    var k = dkey();
-    if(act === "focus"){
-      var day = S.days[k] || {};
-      day.focus = el.value; S.days[k] = day; save(true); return;
-    }
-    if(act === "sugya"){ S.sugya = el.value; save(true); return; }
     if(act === "msg"){ S.message = el.value; save(true); return; }
-    if(act === "gstep"){ S.goals.forEach(function(g){ if(g.id === id) g.step = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
-    if(act === "bnext"){ S.biz.forEach(function(b){ if(b.id === id) b.next = el.value; }); save(true); return; }
-    if(act === "pnext"){ S.projects.forEach(function(p){ if(p.id === id) p.next = el.value; }); save(true); return; }
+    if(act === "bnext"){ S.biz.forEach(function(b){ if(b.id === id) b.next = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
+    if(act === "pnext"){ S.projects.forEach(function(p){ if(p.id === id) p.next = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
     if(act === "pnote"){ S.projects.forEach(function(p){ if(p.id === id) p.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
     if(act === "lnote"){ S.leads.forEach(function(l){ if(l.id === id) l.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(true); return; }
   });
@@ -997,11 +578,9 @@
     var el = e.target.closest("[data-act]");
     if(!el) return;
     var act = el.getAttribute("data-act");
-    if(act === "qinput"){ e.preventDefault(); document.querySelector('[data-act="qadd"]').click(); }
     if(act === "binput"){ e.preventDefault(); document.querySelector('[data-act="badd"]').click(); }
     if(act === "pinput"){ e.preventDefault(); document.querySelector('[data-act="padd"]').click(); }
     if(act === "linput"){ e.preventDefault(); document.querySelector('[data-act="ladd"]').click(); }
-    if(act === "gbinput"){ e.preventDefault(); document.querySelector('[data-act="gbadd"]').click(); }
   });
 
   document.getElementById("closeDlg").addEventListener("click", function(){
