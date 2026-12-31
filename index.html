@@ -117,6 +117,11 @@
   dialog::backdrop{background:rgba(0,0,0,.6)}
   dialog textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:12px}
   .hint{font-size:12px;color:var(--dim);margin:8px 0 0}
+  #seedInput{min-height:84px;font-size:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+  .setupwarn{background:rgba(255,150,90,.12);border:1px solid rgba(255,150,90,.45);border-radius:12px;
+    padding:10px 12px;margin:12px 0 0;font-size:13px;color:#ffc9a8}
+  .setupcard{background:var(--card);border:1px solid var(--gold);border-radius:var(--r);padding:16px;margin-bottom:14px}
+  .setupcard h2{margin:0 0 4px;font-size:16px;color:#ffd777}
 </style>
 </head>
 <body>
@@ -150,7 +155,7 @@
   function fresh(){
     return {
       v:1, days:{}, sugya:"", questions:[], goals:[], biz:[], files:[],
-      tipHidden:false
+      tipHidden:false, setupDone:false
     };
   }
 
@@ -165,31 +170,90 @@
     S = fresh();
   }
 
-  // A starter link carries a first-time setup in the address fragment, so it
-  // never sits in the page source. It only lands on a device with nothing saved.
+  // True once there is anything worth keeping on this phone.
+  function hasData(s){
+    if(!s) return false;
+    if(s.sugya && String(s.sugya).trim()) return true;
+    if(s.questions && s.questions.length) return true;
+    if(s.goals && s.goals.length) return true;
+    if(s.biz && s.biz.length) return true;
+    if(s.files && s.files.length) return true;
+    if(s.days){
+      for(var k in s.days){
+        var d = s.days[k];
+        if(d && (d.am || d.pm || d.night || (d.note && String(d.note).trim()) || (d.focus && String(d.focus).trim()))) return true;
+      }
+    }
+    return false;
+  }
+
+  // Starter content travels as base64 JSON after "seed=". It is only ever read
+  // here on this device, so it never sits in the page source. Accepts the whole
+  // pasted link or just the seed part.
+  function parseSeed(raw){
+    var t = String(raw == null ? "" : raw).trim();
+    if(!t) return null;
+    try{ t = decodeURIComponent(t); }catch(e){}
+    var i = t.indexOf("seed=");
+    if(i >= 0) t = t.slice(i + 5);
+    t = t.split(/[\s?#&]+/)[0];
+    if(!t) return null;
+    t = t.replace(/-/g, "+").replace(/_/g, "/");
+    while(t.length % 4) t += "=";
+    var p = null;
+    try{
+      var bin = atob(t);
+      var bytes = new Uint8Array(bin.length);
+      for(var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      p = JSON.parse(new TextDecoder().decode(bytes));
+    }catch(e){ return null; }
+    if(!p || p.v !== 1) return null;
+    return p;
+  }
+
+  function applyState(p){
+    S = Object.assign(fresh(), p);
+    S.setupDone = true;
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); }
+    catch(e){ flash("Storage is blocked in this browser"); }
+  }
+
+  var setupText = "";
+  var setupWarn = false;
+
+  function setupCardHTML(){
+    var h = '<div class="setupcard" id="setupCard">';
+    h += '<h2>Set up this phone</h2>';
+    h += '<p class="sub">Paste your setup link here, then tap Load it. Everything stays on this phone.</p>';
+    h += '<textarea id="seedInput" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="Paste your setup link here">' + esc(setupText) + '</textarea>';
+    if(setupWarn){
+      h += '<div class="setupwarn">This phone already has something saved. Loading the setup replaces it.</div>';
+      h += '<div class="row" style="margin-top:10px;gap:8px">';
+      h += '<button class="btn gold" data-act="seedreplace" type="button">Yes, replace it</button>';
+      h += '<button class="btn ghost" data-act="seedcancel" type="button">Cancel</button>';
+      h += '</div>';
+    } else {
+      h += '<div class="row" style="margin-top:10px;gap:8px">';
+      h += '<button class="btn gold" data-act="seedgo" type="button">Load it</button>';
+      h += '<button class="btn ghost" data-act="seednotnow" type="button">Not now</button>';
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  // A setup link in the address fragment still works. If this phone already has
+  // something saved, it fills the setup box and asks before replacing.
   function importSeed(){
     var h = location.hash || "";
     if(h.indexOf("#seed=") !== 0) return false;
-    var had = false;
-    try{ had = !!localStorage.getItem(KEY); }catch(e){}
-    if(had){ flash("Starter link skipped - this phone already has your data"); }
-    if(!had){
-      try{
-        var b = h.slice(6).replace(/-/g,"+").replace(/_/g,"/");
-        while(b.length % 4) b += "=";
-        var bin = atob(b);
-        var bytes = new Uint8Array(bin.length);
-        for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        var json = new TextDecoder().decode(bytes);
-        var p = JSON.parse(json);
-        if(p && p.v === 1){
-          S = Object.assign(fresh(), p);
-          try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
-        }
-      }catch(e){}
-    }
+    var payload = h.slice(6);
     try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
-    return !had;
+    var p = parseSeed(payload);
+    if(!p){ setupText = payload; flash("That setup link did not work"); return true; }
+    if(hasData(S)){ setupText = payload; setupWarn = true; return true; }
+    applyState(p);
+    return true;
   }
 
   var saveT = null;
@@ -391,7 +455,8 @@
     h += '</div>';
 
     h += '<div class="card"><h2>Your data</h2><p class="sub">Stored on this phone only, never sent anywhere. Clearing your browser data would wipe it.</p>';
-    h += '<button class="btn" data-act="data" type="button">Backup or restore</button></div>';
+    h += '<button class="btn" data-act="data" type="button">Backup or restore</button>';
+    h += '<button class="btn ghost" data-act="setupopen" type="button" style="margin-top:8px">Paste a setup link</button></div>';
     return h;
   }
 
@@ -424,7 +489,9 @@
     document.getElementById("htitle").textContent = TITLES[tab][0];
     document.getElementById("hsub").textContent = TITLES[tab][1] || "";
     document.getElementById("hsub").style.display = TITLES[tab][1] ? "" : "none";
-    document.getElementById("main").innerHTML = VIEWS[tab]();
+    var html = VIEWS[tab]();
+    if(!S.setupDone) html = setupCardHTML() + html;
+    document.getElementById("main").innerHTML = html;
     renderNav();
     autoGrowAll();
   }
@@ -486,9 +553,24 @@
       document.getElementById("dataText").value = JSON.stringify(S, null, 2);
       document.getElementById("dataDlg").showModal(); return;
     }
+    if(act === "seedgo" || act === "seedreplace"){
+      var si = document.getElementById("seedInput");
+      if(si) setupText = si.value;
+      var sp = parseSeed(setupText);
+      if(!sp){ flash("That does not look like a setup link"); return; }
+      if(act === "seedgo" && hasData(S) && !setupWarn){ setupWarn = true; render(); return; }
+      applyState(sp);
+      setupText = ""; setupWarn = false; tab = "today";
+      try{ history.replaceState(null, "", location.pathname + location.search + "#today"); }catch(e){}
+      render(); flash("Set up"); window.scrollTo(0,0); return;
+    }
+    if(act === "seedcancel"){ setupWarn = false; render(); return; }
+    if(act === "seednotnow"){ S.setupDone = true; save(); render(); return; }
+    if(act === "setupopen"){ S.setupDone = false; setupWarn = hasData(S); save(); render(); window.scrollTo(0,0); return; }
   });
 
   document.addEventListener("input", function(e){
+    if(e.target && e.target.id === "seedInput"){ setupText = e.target.value; return; }
     var el = e.target.closest("[data-act]");
     if(!el) return;
     var act = el.getAttribute("data-act");
