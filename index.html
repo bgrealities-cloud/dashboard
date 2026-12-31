@@ -200,24 +200,42 @@
   // here on this device, so it never sits in the page source. Accepts the whole
   // pasted link or just the seed part.
   function parseSeed(raw){
-    var t = String(raw == null ? "" : raw).trim();
+    var t = String(raw == null ? "" : raw);
+    // Copying from iMessage brings line breaks, spaces and invisible characters
+    // along with the link. None of them belong in the payload.
+    t = t.replace(/[\s\u00a0\u200b\u200c\u200d\ufeff]+/g, "");
     if(!t) return null;
-    try{ t = decodeURIComponent(t); }catch(e){}
-    var i = t.indexOf("seed=");
-    if(i >= 0) t = t.slice(i + 5);
-    t = t.split(/[\s?#&]+/)[0];
-    if(!t) return null;
-    t = t.replace(/-/g, "+").replace(/_/g, "/");
-    while(t.length % 4) t += "=";
-    var p = null;
+    if(t.indexOf("%") >= 0){ try{ t = decodeURIComponent(t); }catch(e){} }
+    // Take what follows the "seed=" marker, or a "BGD1:" prefix, if either is
+    // there. A bare payload has neither and is used as it is.
+    var m = /seed=/i.exec(t);
+    if(m){ t = t.slice(m.index + 5); }
+    else if((m = /BGD1:/i.exec(t))){ t = t.slice(m.index + 5); }
+    // The payload is the longest run of base64 or base64url characters. A link
+    // wrapped around it leaves only short words, so this finds it either way.
+    var runs = t.match(/[A-Za-z0-9+\/\-_]+/g) || [];
+    var b = "";
+    for(var i = 0; i < runs.length; i++){ if(runs[i].length > b.length) b = runs[i]; }
+    if(!b) return null;
+    b = b.replace(/-/g, "+").replace(/_/g, "/");
+    // Words glued to either end of a pasted payload are harmless: trim back
+    // until it decodes to a real setup, up to a few dozen characters.
+    for(var cut = 0; cut <= 40 && cut < b.length; cut++){
+      var p = decodeSeed(b.slice(0, b.length - cut));
+      if(p) return p;
+    }
+    return null;
+  }
+
+  function decodeSeed(b){
+    while(b.length % 4) b += "=";
     try{
-      var bin = atob(t);
+      var bin = atob(b);
       var bytes = new Uint8Array(bin.length);
-      for(var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
-      p = JSON.parse(new TextDecoder().decode(bytes));
+      for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var p = JSON.parse(new TextDecoder().decode(bytes));
+      return (p && p.v === 1) ? p : null;
     }catch(e){ return null; }
-    if(!p || p.v !== 1) return null;
-    return p;
   }
 
   function applyState(p){
@@ -570,15 +588,15 @@
       var si = document.getElementById("seedInput");
       if(si) setupText = si.value;
       var sp = parseSeed(setupText);
-      if(!sp){ flash("That does not look like a setup link"); return; }
+      if(!sp){ flash("That does not look like a setup link. Copy the whole message and paste it in."); return; }
       if(act === "seedgo" && hasData(S) && !setupWarn){ setupWarn = true; render(); return; }
       applyState(sp);
       setupText = ""; setupWarn = false; tab = "today";
       try{ history.replaceState(null, "", location.pathname + location.search + "#today"); }catch(e){}
       render(); flash("Set up"); window.scrollTo(0,0); return;
     }
-    if(act === "seedcancel"){ setupWarn = false; render(); return; }
-    if(act === "seednotnow"){ S.setupDone = true; save(); render(); return; }
+    if(act === "seedcancel"){ setupWarn = false; setupText = ""; render(); return; }
+    if(act === "seednotnow"){ S.setupDone = true; setupWarn = false; setupText = ""; save(); render(); return; }
     if(act === "setupopen"){ S.setupDone = false; setupWarn = hasData(S); save(); render(); window.scrollTo(0,0); return; }
   });
 
