@@ -503,7 +503,7 @@
     document.getElementById("hsub").textContent = TITLES[tab][1] || "";
     document.getElementById("hsub").style.display = TITLES[tab][1] ? "" : "none";
     var html = VIEWS[tab]();
-    if(!S.setupDone || setupWarn) html = setupCardHTML() + html;
+    if(!S.setupDone || setupWarn || setupText) html = setupCardHTML() + html;
     document.getElementById("main").innerHTML = html;
     renderNav();
     autoGrowAll();
