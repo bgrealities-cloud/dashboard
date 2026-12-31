@@ -131,12 +131,55 @@
   .tile + .tile{border-left:1px solid var(--line)}
   .tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--gold);line-height:1.1}
   .tile span{display:block;margin-top:5px;font-size:10px;line-height:1.25;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+
+  /* polish */
+  body{background:radial-gradient(1100px 480px at 50% -8%,#2c1235 0%,#0c0912 62%) no-repeat,var(--bg)}
+  .card,.setupcard{background:linear-gradient(180deg,#1c142c 0%,#171026 100%);
+    box-shadow:0 1px 0 rgba(255,255,255,.035) inset,0 16px 34px -28px #000}
+  header{display:flex;align-items:center;gap:11px}
+  header .titles{flex:1;min-width:0}
+  .mark{width:26px;height:26px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--rose),var(--gold));
+    box-shadow:0 6px 16px -8px rgba(255,47,82,.95)}
+  .sec{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .sec h2{margin:0}
+  .sec .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .tally{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+  .tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+    font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);
+    color:var(--dim);background:rgba(255,255,255,.02)}
+  .tag.doing{border-color:rgba(255,47,82,.5);color:#ffa3b2;background:rgba(255,47,82,.12)}
+  .tag.waiting{border-color:rgba(233,180,76,.45);color:#f0c574;background:rgba(233,180,76,.1)}
+  .tag.done{border-color:rgba(61,220,151,.4);color:#7ff0bf;background:rgba(61,220,151,.1)}
+  .statusrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+  .statusrow .chip{flex:0 0 auto;min-width:0;min-height:34px;padding:0 13px;font-size:13px;border-radius:999px}
+  .statusrow .chip .dot{display:none}
+  .statusrow .chip[aria-pressed=true][data-v=doing]{background:rgba(255,47,82,.18);border-color:var(--rose);color:#ffb3c0}
+  .statusrow .chip[aria-pressed=true][data-v=waiting]{background:rgba(233,180,76,.16);border-color:var(--gold);color:#f6d08a}
+  .statusrow .chip[aria-pressed=true][data-v=done]{background:rgba(61,220,151,.16);border-color:var(--green);color:#8df3c6}
+  .statusrow .chip[aria-pressed=true][data-v=idea]{background:rgba(255,255,255,.07);border-color:#6d5a7d;color:#e6dcee}
+  .item{flex-direction:column;align-items:stretch;gap:0}
+  .item .head{display:flex;align-items:flex-start;gap:10px}
+  .item .head .title{flex:1}
+  nav button{position:relative;padding-top:9px;font-size:10px;letter-spacing:.01em}
+  nav button svg{width:21px;height:21px}
+  nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:24px;height:3px;border-radius:0 0 3px 3px;background:var(--rose);box-shadow:0 0 12px rgba(255,47,82,.8)}
+  .btn.gold{background:linear-gradient(180deg,#ff3f60,#e51e40);border-color:#ff3f60;
+    box-shadow:0 8px 20px -12px rgba(255,47,82,.95)}
+  .btn.gold:active{background:linear-gradient(180deg,#e51e40,#c9182f)}
+  main.fade{animation:fadein .16s ease-out}
+  @keyframes fadein{from{opacity:.35;transform:translateY(3px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){main.fade{animation:none}}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="htitle">Today</h1>
-  <p id="hsub"></p>
+  <div class="mark" aria-hidden="true"></div>
+  <div class="titles">
+    <h1 id="htitle">Today</h1>
+    <p id="hsub"></p>
+  </div>
 </header>
 <main id="main"></main>
 <nav id="nav" aria-label="Sections"></nav>
@@ -163,7 +206,7 @@
 
   function fresh(){
     return {
-      v:1, days:{}, sugya:"", questions:[], goals:[], biz:[], files:[],
+      v:1, days:{}, sugya:"", questions:[], goals:[], projects:[], biz:[], leads:[], files:[],
       tipHidden:false, setupDone:false
     };
   }
@@ -466,6 +509,61 @@
     h += '<div class="card"><label class="fld" for="bnew" style="margin-top:0">Add an idea</label>';
     h += '<div class="row" style="gap:8px"><input id="bnew" type="text" placeholder="Idea" data-act="binput">';
     h += '<button class="btn gold" data-act="badd" type="button">Add</button></div></div>';
+
+    h += '<div class="card"><div class="sec"><h2>People</h2><div class="rule"></div></div>';
+    h += '<p class="sub">Anyone you are talking to about the business, and where each one stands.</p>';
+    if(!S.leads.length) h += '<p class="empty">Nobody yet. The first person you speak to goes here.</p>';
+    S.leads.forEach(function(l){
+      h += '<div class="item">';
+      h += '<div class="head"><p class="title">' + esc(l.name) + '</p>';
+      h += '<button class="x" data-act="ldel" data-id="' + l.id + '" aria-label="Delete">×</button></div>';
+      h += '<div style="margin-top:8px"><select data-act="lstage" data-id="' + l.id + '" aria-label="Stage">' +
+           LSTAGES.map(function(st){
+             return '<option value="' + st + '"' + (l.stage === st ? " selected" : "") + '>' + STAGE_LABEL[st] + '</option>';
+           }).join("") + '</select></div>';
+      h += '<textarea class="step" rows="1" data-act="lnote" data-id="' + l.id + '" placeholder="What was said, what happens next">' + esc(l.note) + '</textarea>';
+      h += '</div>';
+    });
+    h += '<label class="fld" for="lnew">Add someone</label>';
+    h += '<input id="lnew" type="text" placeholder="Name" data-act="linput">';
+    h += '<button class="btn gold" data-act="ladd" type="button" style="margin-top:10px;width:100%">Add person</button>';
+    h += '</div>';
+    return h;
+  }
+
+  var LSTAGES = ["lead","spoken","offer","customer"];
+  var STAGE_LABEL = {lead:"Lead", spoken:"Spoken", offer:"Offer out", customer:"Customer"};
+  var PSTAGES = ["idea","doing","waiting","done"];
+
+  function viewProjects(){
+    var counts = {idea:0, doing:0, waiting:0, done:0};
+    S.projects.forEach(function(p){ if(counts[p.status] != null) counts[p.status]++; });
+    var h = '<div class="card"><div class="sec"><h2>What we are working on</h2><div class="rule"></div></div>';
+    h += '<p class="sub">Everything moving between you and Instinct. Tap a status to move it.</p>';
+    var tally = "";
+    PSTAGES.forEach(function(st){
+      if(counts[st]) tally += '<span class="tag ' + st + '">' + counts[st] + " " + st + '</span>';
+    });
+    if(tally) h += '<div class="tally">' + tally + '</div>';
+    if(!S.projects.length) h += '<p class="empty">Nothing here yet. Add the first thing you are working on.</p>';
+    S.projects.forEach(function(p){
+      h += '<div class="item">';
+      h += '<div class="head"><p class="title' + (p.status === "done" ? " done" : "") + '">' + esc(p.title) + '</p>';
+      h += '<button class="x" data-act="pdel" data-id="' + p.id + '" aria-label="Delete">×</button></div>';
+      h += '<div class="statusrow">';
+      PSTAGES.forEach(function(st){
+        h += '<button class="chip" data-act="pstatus" data-id="' + p.id + '" data-v="' + st + '" aria-pressed="' + (p.status === st) + '">' +
+             st.charAt(0).toUpperCase() + st.slice(1) + '</button>';
+      });
+      h += '</div>';
+      h += '<label class="fld">Next step</label>';
+      h += '<input type="text" data-act="pnext" data-id="' + p.id + '" placeholder="The next move" value="' + esc(p.next) + '">';
+      h += '<textarea class="step" rows="1" data-act="pnote" data-id="' + p.id + '" placeholder="Where it stands">' + esc(p.note) + '</textarea>';
+      h += '</div>';
+    });
+    h += '<label class="fld" for="pnew">Add something to track</label>';
+    h += '<div class="row" style="gap:8px"><input id="pnew" type="text" placeholder="A project" data-act="pinput">';
+    h += '<button class="btn gold" data-act="padd" type="button">Add</button></div></div>';
     return h;
   }
 
@@ -491,9 +589,10 @@
     return h;
   }
 
-  var VIEWS = {today:viewToday, learning:viewLearning, goals:viewGoals, business:viewBiz, files:viewFiles};
+  var VIEWS = {today:viewToday, learning:viewLearning, goals:viewGoals, projects:viewProjects, business:viewBiz, files:viewFiles};
   var TITLES = {today:["Today",""], learning:["Learning","Seder, streak and the notebook"],
-                goals:["Goals",""], business:["Business",""], files:["Files",""]};
+                goals:["Goals",""], projects:["Projects","Everything we are working on"],
+                business:["Business",""], files:["Files",""]};
   function autoGrowAll(){
     var els = document.querySelectorAll("textarea.step");
     for(var i = 0; i < els.length; i++){
@@ -506,6 +605,7 @@
     ["today","Today",'<path d="M12 3v18M3 12h18"/>'],
     ["learning","Learning",'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 7h8M8 11h6"/>'],
     ["goals","Goals",'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>'],
+    ["projects","Projects",'<path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/>'],
     ["business","Business",'<path d="M3 20h18M6 20V10m6 10V4m6 16v-7"/>'],
     ["files","Files",'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>']
   ];
@@ -522,7 +622,11 @@
     document.getElementById("hsub").style.display = TITLES[tab][1] ? "" : "none";
     var html = VIEWS[tab]();
     if(!S.setupDone || setupWarn || setupText) html = setupCardHTML() + html;
-    document.getElementById("main").innerHTML = html;
+    var main = document.getElementById("main");
+    main.innerHTML = html;
+    main.classList.remove("fade");
+    void main.offsetWidth;
+    main.classList.add("fade");
     renderNav();
     autoGrowAll();
   }
@@ -567,6 +671,21 @@
     }
     if(act === "gdone"){ S.goals.forEach(function(g){ if(g.id === id) g.done = !g.done; }); save(); render(); return; }
     if(act === "gdel"){ S.goals = S.goals.filter(function(g){ return g.id !== id; }); save(); render(); return; }
+    if(act === "padd"){
+      var pi = document.getElementById("pnew"); var pv = pi.value.trim(); if(!pv) return;
+      S.projects.push({id:"p" + Date.now(), title:pv, status:"idea", next:"", note:""}); save(); render(); return;
+    }
+    if(act === "pdel"){ S.projects = S.projects.filter(function(p){ return p.id !== id; }); save(); render(); return; }
+    if(act === "pstatus"){
+      var pst = el.getAttribute("data-v");
+      S.projects.forEach(function(p){ if(p.id === id) p.status = pst; });
+      save(); render(); return;
+    }
+    if(act === "ladd"){
+      var li = document.getElementById("lnew"); var lv = li.value.trim(); if(!lv) return;
+      S.leads.push({id:"l" + Date.now(), name:lv, stage:"lead", note:""}); save(); render(); return;
+    }
+    if(act === "ldel"){ S.leads = S.leads.filter(function(l){ return l.id !== id; }); save(); render(); return; }
     if(act === "badd"){
       var bi = document.getElementById("bnew"); var bv = bi.value.trim(); if(!bv) return;
       S.biz.push({id:"b" + Date.now(), name:bv, status:"idea", note:"", next:""}); save(); render(); return;
@@ -612,6 +731,9 @@
     if(act === "sugya"){ S.sugya = el.value; save(); return; }
     if(act === "gstep"){ S.goals.forEach(function(g){ if(g.id === id) g.step = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
     if(act === "bnext"){ S.biz.forEach(function(b){ if(b.id === id) b.next = el.value; }); save(); return; }
+    if(act === "pnext"){ S.projects.forEach(function(p){ if(p.id === id) p.next = el.value; }); save(); return; }
+    if(act === "pnote"){ S.projects.forEach(function(p){ if(p.id === id) p.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
+    if(act === "lnote"){ S.leads.forEach(function(l){ if(l.id === id) l.note = el.value; }); el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; save(); return; }
   });
 
   document.addEventListener("change", function(e){
@@ -621,6 +743,11 @@
       var id = el.getAttribute("data-id");
       S.biz.forEach(function(b){ if(b.id === id) b.status = el.value; });
       save(); render();
+    }
+    if(el.getAttribute("data-act") === "lstage"){
+      var lid = el.getAttribute("data-id");
+      S.leads.forEach(function(l){ if(l.id === lid) l.stage = el.value; });
+      save();
     }
   });
 
@@ -632,6 +759,8 @@
     if(act === "qinput"){ e.preventDefault(); document.querySelector('[data-act="qadd"]').click(); }
     if(act === "ginput"){ e.preventDefault(); document.querySelector('[data-act="gadd"]').click(); }
     if(act === "binput"){ e.preventDefault(); document.querySelector('[data-act="badd"]').click(); }
+    if(act === "pinput"){ e.preventDefault(); document.querySelector('[data-act="padd"]').click(); }
+    if(act === "linput"){ e.preventDefault(); document.querySelector('[data-act="ladd"]').click(); }
   });
 
   document.getElementById("closeDlg").addEventListener("click", function(){
