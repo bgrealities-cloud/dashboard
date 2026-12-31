@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Dashboard</title>
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0c0912">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,8 +13,8 @@
 <link rel="icon" href="icon.png">
 <style>
   :root{
-    --bg:#0b1220; --card:#141c2b; --card2:#1a2436; --line:#26324a;
-    --txt:#e9eef8; --dim:#94a3bd; --gold:#f0b429; --green:#3ddc97;
+    --bg:#0c0912; --card:#191129; --card2:#221733; --line:#3b2547;
+    --txt:#f4edf8; --dim:#ab9cb8; --gold:#e9b44c; --rose:#ff2f52; --green:#3ddc97;
     --r:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,11 +27,11 @@
   header{
     position:sticky;top:0;z-index:20;
     padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
-    background:linear-gradient(180deg,rgba(11,18,32,.98) 70%,rgba(11,18,32,.82));
+    background:linear-gradient(180deg,rgba(12,9,18,.98) 70%,rgba(12,9,18,.84));
     backdrop-filter:blur(12px);
     border-bottom:1px solid rgba(38,50,74,.6);
   }
-  header h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  header h1{margin:0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#ffd2dc}
   header p{margin:2px 0 0;font-size:13px;color:var(--dim)}
   main{padding:16px 16px 8px;max-width:720px;margin:0 auto}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
@@ -44,7 +44,7 @@
     width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);
     border-radius:12px;padding:12px 13px;font:inherit;font-size:16px;outline:none;
   }
-  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--gold)}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:var(--rose)}
   textarea{min-height:76px;resize:vertical}
   .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
   .chip{
@@ -52,9 +52,9 @@
     background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);
     font:inherit;font-size:15px;cursor:pointer;
   }
-  .chip[aria-pressed=true]{background:rgba(240,180,41,.16);border-color:var(--gold);color:#ffd777}
+  .chip[aria-pressed=true]{background:rgba(255,47,82,.18);border-color:var(--rose);color:#ffb3c0}
   .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
-  .chip[aria-pressed=true] .dot{background:var(--gold)}
+  .chip[aria-pressed=true] .dot{background:var(--rose)}
   .streak{display:flex;align-items:baseline;gap:8px;margin-top:2px}
   .streak b{font-size:30px;letter-spacing:-.03em;color:var(--gold)}
   .streak span{color:var(--dim);font-size:13px}
@@ -62,8 +62,8 @@
   .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
   .sq{aspect-ratio:1;border-radius:8px;background:var(--card2);border:1px solid var(--line);
       display:flex;align-items:flex-end;justify-content:center;font-size:9px;color:var(--dim);padding-bottom:2px}
-  .sq.on{background:rgba(240,180,41,.22);border-color:rgba(240,180,41,.55);color:#ffd777}
-  .sq.today{outline:2px solid var(--gold);outline-offset:1px}
+  .sq.on{background:rgba(233,180,76,.22);border-color:rgba(233,180,76,.55);color:#ffd777}
+  .sq.today{outline:2px solid var(--rose);outline-offset:1px}
   .item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
   .item:first-of-type{border-top:0}
   .item .body{flex:1;min-width:0}
@@ -75,7 +75,7 @@
     min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
     background:var(--card2);color:var(--txt);font:inherit;font-size:15px;cursor:pointer;
   }
-  .btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1400;font-weight:600}
+  .btn.gold{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
   .btn.small{min-height:36px;padding:0 10px;font-size:13px}
   .btn.ghost{background:transparent}
   .x{background:transparent;border:0;color:var(--dim);font-size:20px;line-height:1;padding:8px;cursor:pointer}
@@ -89,24 +89,24 @@
   a.link .t{font-size:15px;font-weight:600}
   a.link .u{font-size:12px;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .empty{color:var(--dim);font-size:14px;padding:6px 0 2px}
-  .tip{background:rgba(240,180,41,.09);border:1px solid rgba(240,180,41,.35)}
-  .tip p{margin:0;font-size:14px;color:#f5dda2}
+  .tip{background:rgba(255,47,82,.08);border:1px solid rgba(255,47,82,.3)}
+  .tip p{margin:0;font-size:14px;color:#ffc9d2}
   .tip .btn{margin-top:12px}
   nav{
     position:fixed;left:0;right:0;bottom:0;z-index:30;
     display:flex;justify-content:space-around;align-items:stretch;
     padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    background:rgba(17,25,40,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    background:rgba(16,10,24,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);
   }
   nav button{
     flex:1;background:none;border:0;color:var(--dim);font:inherit;font-size:11px;
     display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;cursor:pointer;border-radius:12px;
   }
   nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  nav button[aria-current=page]{color:var(--gold)}
+  nav button[aria-current=page]{color:var(--rose)}
   .flash{
     position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));
-    background:#22304a;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;
+    background:#2a1730;color:var(--txt);font-size:13px;padding:8px 14px;border-radius:999px;
     opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;border:1px solid var(--line);
   }
   .flash.on{opacity:1}
@@ -120,8 +120,17 @@
   #seedInput{min-height:84px;font-size:14px;word-break:break-all;font-family:ui-monospace,Menlo,monospace}
   .setupwarn{background:rgba(255,150,90,.12);border:1px solid rgba(255,150,90,.45);border-radius:12px;
     padding:10px 12px;margin:12px 0 0;font-size:13px;color:#ffc9a8}
-  .setupcard{background:var(--card);border:1px solid var(--gold);border-radius:var(--r);padding:16px;margin-bottom:14px}
-  .setupcard h2{margin:0 0 4px;font-size:16px;color:#ffd777}
+  .setupcard{position:relative;background:var(--card);border:1px solid var(--rose);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 0 0 1px rgba(255,47,82,.12),0 14px 40px -26px rgba(255,47,82,.9)}
+  .setupcard h2{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ffd2dc}
+  .score{position:relative;padding-top:20px}
+  .score::before,.score::after{content:"";position:absolute;top:9px;width:13px;height:13px;border:2px solid var(--rose);opacity:.85}
+  .score::before{left:9px;border-right:0;border-bottom:0;border-top-left-radius:5px}
+  .score::after{right:9px;border-left:0;border-bottom:0;border-top-right-radius:5px}
+  .scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .tile{padding:2px 4px}
+  .tile + .tile{border-left:1px solid var(--line)}
+  .tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--gold);line-height:1.1}
+  .tile span{display:block;margin-top:5px;font-size:10px;line-height:1.25;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
 </style>
 </head>
 <body>
@@ -337,6 +346,12 @@
     h += '<input id="focus" type="text" data-act="focus" placeholder="The one thing that would make today count" value="' + esc(d.focus) + '">';
     h += '</div>';
 
+    h += '<div class="card score"><div class="scoregrid">';
+    h += '<div class="tile"><b>' + st + '</b><span>Day streak</span></div>';
+    h += '<div class="tile"><b>' + monthCount() + '</b><span>This month</span></div>';
+    h += '<div class="tile"><b>' + S.goals.length + '</b><span>Areas</span></div>';
+    h += '</div>';
+    h += '<p class="sub" style="margin:14px 0 0;text-align:center">A missed day breaks nothing. Shrink the next one instead.</p></div>';
     h += '<div class="card"><h2>Seder</h2><p class="sub">Tap what you actually did.</p>';
     h += '<div class="chips">';
     h += '<button class="chip" data-act="toggle" data-k="am" aria-pressed="' + d.am + '"><span class="dot"></span>Morning</button>';
@@ -347,8 +362,6 @@
     h += '<textarea id="note" data-act="note" placeholder="One line is enough">' + esc(d.note) + '</textarea>';
     h += '</div>';
 
-    h += '<div class="card"><h2>Streak</h2><div class="streak"><b>' + st + '</b><span>' + (st === 1 ? "day in a row" : "days in a row") + ' · ' + monthCount() + ' this month</span></div>';
-    h += '<p class="sub" style="margin:10px 0 0">A missed day breaks nothing. Shrink the next one instead.</p></div>';
 
     if(!S.tipHidden){
       h += '<div class="card tip"><p><b>Put this on your Home Screen.</b> In Safari tap the share button, then Add to Home Screen. It opens like an app, and your data stays on this phone.</p>';
